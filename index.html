@@ -69,7 +69,7 @@
             position: absolute;
             width: 150vw;
             height: 150vw;
-            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 60%);
+            background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 60%);
             animation: girarBrilho 10s linear infinite;
             z-index: 0;
             pointer-events: none;
@@ -80,18 +80,57 @@
             visibility: hidden;
         }
 
+        /* ---- A NUVEM CSS ATRÁS DO NOME ---- */
+        .cloud {
+            position: absolute;
+            width: clamp(300px, 80vw, 700px);
+            height: clamp(80px, 20vw, 180px);
+            background: rgba(255, 255, 255, 0.85); /* Efeito vidro */
+            border-radius: 100px;
+            z-index: 1; /* Fica atrás do texto */
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: floatCloud 4s ease-in-out infinite alternate, aparecerNuvem 1s ease forwards;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1), inset 0 -10px 20px rgba(0,0,0,0.05);
+            opacity: 0; /* Começa invisível para animar */
+        }
+
+        /* Bolinhas que formam a nuvem */
+        .cloud::before, .cloud::after {
+            content: '';
+            position: absolute;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 50%;
+            box-shadow: inset 0 -10px 20px rgba(0,0,0,0.05);
+        }
+
+        .cloud::before {
+            width: clamp(150px, 40vw, 320px);
+            height: clamp(150px, 40vw, 320px);
+            top: calc(clamp(-150px, -40vw, -320px) / 2);
+            left: 10%;
+        }
+
+        .cloud::after {
+            width: clamp(100px, 25vw, 220px);
+            height: clamp(100px, 25vw, 220px);
+            top: calc(clamp(-100px, -25vw, -220px) / 2);
+            right: 15%;
+        }
+
         /* TÍTULO COM NOVA FONTE (BEBAS NEUE) */
         .splash-text {
             font-family: 'Bebas Neue', sans-serif;
             font-size: clamp(100px, 22vw, 280px);
-            font-weight: 400; /* Bebas Neue já é naturalmente grossa */
+            font-weight: 400;
             color: var(--branco);
             text-transform: uppercase;
             letter-spacing: 10px;
             line-height: 1;
             text-align: center;
             position: relative;
-            z-index: 2;
+            z-index: 3; /* Fica na frente da nuvem */
             
             /* Efeito de Neônio e Profundidade */
             -webkit-text-stroke: 3px var(--escuro);
@@ -99,7 +138,7 @@
                 8px 8px 0 var(--escuro),
                 0 0 20px rgba(255, 255, 255, 0.8);
             
-            /* Animação de Correr mais suave */
+            /* Animação de Correr */
             opacity: 0;
             transform: translateX(-100vw);
             animation: correr 1.5s cubic-bezier(0.19, 1, 0.22, 1) forwards;
@@ -109,7 +148,7 @@
             font-size: 90px;
             margin-top: 20px;
             position: relative;
-            z-index: 2;
+            z-index: 3;
             filter: drop-shadow(0 10px 10px rgba(0,0,0,0.3));
             opacity: 0;
             animation: aparecerLoader 0.5s ease 1.5s forwards, bounceLoader 0.6s infinite alternate 2.0s;
@@ -124,7 +163,7 @@
             margin-top: 40px;
             overflow: hidden;
             position: relative;
-            z-index: 2;
+            z-index: 3;
             opacity: 0;
             animation: aparecerLoader 0.5s ease 1s forwards;
         }
@@ -139,6 +178,15 @@
         }
 
         /* ---- ANIMAÇÕES DA ABERTURA ---- */
+        @keyframes aparecerNuvem {
+            to { opacity: 1; }
+        }
+
+        @keyframes floatCloud {
+            0% { transform: translate(-50%, -50%) translateY(0px); }
+            100% { transform: translate(-50%, -50%) translateY(-20px); }
+        }
+
         @keyframes correr {
             0% { transform: translateX(-100vw) skewX(-20deg) scaleX(1.3); opacity: 0; }
             60% { transform: translateX(5vw) skewX(5deg) scaleX(1); opacity: 1; }
@@ -291,7 +339,6 @@
             animation: cairLetra 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
         }
 
-        /* Delay sincronizado com o fim da tela de abertura (3.5s) */
         .hero h1 .letter:nth-child(1) { animation-delay: 3.0s; }
         .hero h1 .letter:nth-child(2) { animation-delay: 3.1s; }
         .hero h1 .letter:nth-child(3) { animation-delay: 3.2s; }
@@ -557,6 +604,9 @@
 
     <!-- TELA DE ABERTURA -->
     <div id="splash-screen">
+        <!-- Nuvem atrás do nome -->
+        <div class="cloud"></div>
+        
         <div class="splash-text">Gabriel</div>
         <div class="splash-loader">🐼</div>
         <div class="splash-bar-container">
@@ -697,7 +747,6 @@
     <!-- SCRIPT PARA ESCONDER A TELA DE ABERTURA -->
     <script>
         window.addEventListener('load', () => {
-            // Tempo aumentado para 3.5s para dar tempo de ver a animação da barra e do panda
             setTimeout(() => {
                 const splash = document.getElementById('splash-screen');
                 splash.classList.add('hidden');
