@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
-        /* Cores do seu portfólio */
+        /* Cores do portfólio */
         :root {
             --ciano: #02d9fa;
             --pink: #ff0885;
@@ -30,11 +30,63 @@
             overflow-x: hidden;
         }
 
-        /* ---- ANIMAÇÕES ---- */
+        /* ---- TELA DE ABERTURA (SPLASH SCREEN) ---- */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: var(--escuro);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        #splash-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .splash-text {
+            font-size: 50px;
+            font-weight: 900;
+            color: var(--branco);
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 0 var(--pink), -3px -3px 0 var(--ciano); /* Efeito 3D glitch */
+            animation: pulseSplash 1.5s infinite alternate;
+        }
+
+        .splash-loader {
+            font-size: 60px;
+            animation: bounceLoader 0.6s infinite alternate;
+        }
+
+        @keyframes pulseSplash {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+
+        @keyframes bounceLoader {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-30px); }
+        }
+
+        /* ---- ANIMAÇÕES GERAIS ---- */
         @keyframes flutuar {
             0% { transform: translateY(0px) rotate(0deg); }
             50% { transform: translateY(-25px) rotate(10deg); }
             100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        @keyframes wobble {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(10deg); }
         }
 
         @keyframes pulsar {
@@ -48,9 +100,20 @@
             100% { transform: translateX(-50%); }
         }
 
-        @keyframes brilhar {
-            0%, 100% { text-shadow: 4px 4px 0px var(--pink), 0 0 20px rgba(255, 8, 133, 0.5); }
-            50% { text-shadow: 4px 4px 0px var(--pink), 0 0 40px rgba(2, 217, 250, 0.8); }
+        /* ---- ANIMAÇÃO DAS LETRAS DO TÍTULO ---- */
+        @keyframes cairLetra {
+            0% { 
+                opacity: 0; 
+                transform: translateY(-100px) rotate(-30deg) scale(0.5); 
+            }
+            70% { 
+                opacity: 1; 
+                transform: translateY(20px) rotate(5deg) scale(1.1); 
+            }
+            100% { 
+                opacity: 1; 
+                transform: translateY(0) rotate(0deg) scale(1); 
+            }
         }
 
         /* MENU */
@@ -128,7 +191,12 @@
         /* Bichinhos no fundo */
         .animal-bg {
             font-size: 60px;
-            opacity: 0.8;
+            opacity: 0.9;
+            z-index: 2;
+        }
+        .animal-bg .emoji {
+            display: inline-block;
+            animation: wobble 2s ease-in-out infinite;
         }
         .an-1 { top: 15%; left: 10%; animation-delay: 0.5s; }
         .an-2 { top: 20%; right: 15%; animation-delay: 1.5s; font-size: 80px;}
@@ -137,9 +205,10 @@
 
         .hero-content {
             position: relative;
-            z-index: 1;
+            z-index: 10;
         }
 
+        /* TÍTULO ANIMADO LETRA POR LETRA */
         .hero h1 {
             font-size: clamp(60px, 12vw, 130px);
             font-weight: 900;
@@ -148,8 +217,27 @@
             line-height: 0.9;
             color: var(--branco);
             margin-bottom: 20px;
-            animation: brilhar 3s infinite alternate;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
         }
+
+        .hero h1 .letter {
+            display: inline-block;
+            opacity: 0; /* Escondido até a animação começar */
+            text-shadow: 4px 4px 0px var(--pink), 0 0 20px rgba(255, 8, 133, 0.5);
+            /* 2.5s de delay para esperar a tela de abertura sumir */
+            animation: cairLetra 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        /* Delay individual para cada letra (G-A-B-R-I-E-L) */
+        .hero h1 .letter:nth-child(1) { animation-delay: 2.5s; }
+        .hero h1 .letter:nth-child(2) { animation-delay: 2.6s; }
+        .hero h1 .letter:nth-child(3) { animation-delay: 2.7s; }
+        .hero h1 .letter:nth-child(4) { animation-delay: 2.8s; }
+        .hero h1 .letter:nth-child(5) { animation-delay: 2.9s; }
+        .hero h1 .letter:nth-child(6) { animation-delay: 3.0s; }
+        .hero h1 .letter:nth-child(7) { animation-delay: 3.1s; }
 
         .hero p {
             font-size: 20px;
@@ -163,6 +251,13 @@
             line-height: 1.5;
             backdrop-filter: blur(5px);
             border: 2px solid rgba(255, 255, 255, 0.3);
+            /* Faz o texto aparecer suavemente depois das letras */
+            opacity: 0;
+            animation: aparecer 1s ease 3.5s forwards;
+        }
+
+        @keyframes aparecer {
+            to { opacity: 1; }
         }
 
         .btn-group {
@@ -170,6 +265,8 @@
             justify-content: center;
             gap: 20px;
             flex-wrap: wrap;
+            opacity: 0;
+            animation: aparecer 1s ease 3.7s forwards;
         }
 
         .btn {
@@ -218,11 +315,17 @@
             white-space: nowrap;
             display: flex;
             border-bottom: 5px solid var(--ciano);
+            cursor: grab;
         }
 
         .marquee-content {
             display: flex;
             animation: rolarTexto 18s linear infinite;
+        }
+
+        /* Para a animação quando o mouse está em cima */
+        .marquee-container:hover .marquee-content {
+            animation-play-state: paused;
         }
 
         .marquee-content span {
@@ -263,7 +366,7 @@
             margin: 0 auto;
         }
 
-        /* Cartões (Branco) */
+        /* Cartões */
         .card {
             background: var(--branco);
             border-radius: 40px;
@@ -298,7 +401,7 @@
 
         .card:hover .icone {
             background-color: var(--pink);
-            transform: rotate(360deg) scale(1.1); /* Roda o bichinho/ícone no hover */
+            transform: rotate(360deg) scale(1.1); 
             box-shadow: 0 10px 20px rgba(255, 8, 133, 0.5);
         }
 
@@ -377,11 +480,17 @@
             .hero { padding: 100px 5% 80px 5%; }
             .hero h1 { font-size: 60px; }
             .card { padding: 30px; }
-            .animal-bg { font-size: 40px; opacity: 0.5; } /* Bichinhos menores no celular */
+            .animal-bg { font-size: 40px; opacity: 0.5; }
         }
     </style>
 </head>
 <body>
+
+    <!-- TELA DE ABERTURA (SPLASH SCREEN) -->
+    <div id="splash-screen">
+        <div class="splash-text">Gabriel</div>
+        <div class="splash-loader">🐼</div>
+    </div>
 
     <!-- Menu do Topo -->
     <header>
@@ -395,19 +504,29 @@
 
     <!-- Capa do Site (Ciano) -->
     <section class="hero" id="inicio">
-        <!-- Formas e Bichinhos Animados no fundo -->
+        <!-- Formas e Bichinhos Animados -->
         <div class="floating-element shape shape-1"></div>
         <div class="floating-element shape shape-2"></div>
-        <div class="floating-element animal-bg an-1">🦊</div>
-        <div class="floating-element animal-bg an-2">🐼</div>
-        <div class="floating-element animal-bg an-3">🐸</div>
-        <div class="floating-element animal-bg an-4">🐶</div>
+        <div class="floating-element animal-bg an-1"><span class="emoji">🦊</span></div>
+        <div class="floating-element animal-bg an-2"><span class="emoji">🐸</span></div>
+        <div class="floating-element animal-bg an-3"><span class="emoji">🐶</span></div>
+        <div class="floating-element animal-bg an-4"><span class="emoji">🚀</span></div>
         
         <div class="hero-content">
-            <h1>Gabriel</h1>
-            <!-- Suas novas informações aqui -->
+            <!-- Título Animado Letra por Letra -->
+            <h1>
+                <span class="letter">G</span>
+                <span class="letter">A</span>
+                <span class="letter">B</span>
+                <span class="letter">R</span>
+                <span class="letter">I</span>
+                <span class="letter">E</span>
+                <span class="letter">L</span>
+            </h1>
+            
             <p>Faço Front-end, One Page e Web Page.<br>
             Coloco seu site no <b>Google e Google Maps</b>, melhoro o desempenho do alcance dos seus serviços e <b>faço a diferença</b> no seu projeto!</p>
+            
             <div class="btn-group">
                 <a href="#servicos" class="btn btn-pink">Ver Serviços</a>
                 <a href="#contato" class="btn btn-branco">Falar Comigo</a>
@@ -439,42 +558,36 @@
         <h2 class="titulo-secao">O Que Eu Faço</h2>
         <div class="grid-servicos">
             
-            <!-- Card Front-end -->
             <div class="card">
                 <div class="icone">💻</div>
                 <h3>Front-end</h3>
                 <p>Desenvolvimento de interfaces modernas, responsivas e focadas na melhor experiência para o usuário.</p>
             </div>
 
-            <!-- Card One Page -->
             <div class="card">
                 <div class="icone">⚡</div>
                 <h3>One Page</h3>
                 <p>Criação de sites de página única, diretos ao ponto, com design incrível e navegação super fluida.</p>
             </div>
 
-            <!-- Card Web Page -->
             <div class="card">
                 <div class="icone">🌐</div>
                 <h3>Web Page</h3>
                 <p>Construção de páginas web completas e funcionais, ajudando a tirar o seu projeto do papel.</p>
             </div>
 
-            <!-- Card Google e Maps -->
             <div class="card">
                 <div class="icone">🗺️</div>
                 <h3>Google & Maps</h3>
                 <p>Coloco o seu site no Google e no Google Maps para que os seus clientes encontrem você com facilidade.</p>
             </div>
 
-            <!-- Card Alcance e Desempenho -->
             <div class="card">
                 <div class="icone">🚀</div>
                 <h3>Alcance</h3>
                 <p>Melhoro o desempenho e o alcance dos serviços da sua empresa, atraindo mais olhares para o seu negócio.</p>
             </div>
 
-            <!-- Card Faço a Diferença -->
             <div class="card">
                 <div class="icone">🐼</div>
                 <h3>Faço a Diferença</h3>
@@ -486,10 +599,9 @@
 
     <!-- Contato (Ciano) -->
     <section class="contato" id="contato">
-        <!-- Mais bichinhos no fundo da seção de contato -->
         <div class="floating-element shape shape-1" style="left: auto; right: -100px; top: -100px; animation-delay: 1s;"></div>
-        <div class="floating-element animal-bg" style="left: 5%; bottom: 10%; font-size: 80px; animation-delay: 0s;">🐱</div>
-        <div class="floating-element animal-bg" style="right: 10%; top: 20%; font-size: 70px; animation-delay: 2s;">🐸</div>
+        <div class="floating-element animal-bg" style="left: 5%; bottom: 10%; font-size: 80px; animation-delay: 0s;"><span class="emoji">🐱</span></div>
+        <div class="floating-element animal-bg" style="right: 10%; top: 20%; font-size: 70px; animation-delay: 2s;"><span class="emoji">🐸</span></div>
 
         <h2>Vamos Construir Juntos?</h2>
         <br>
@@ -504,5 +616,21 @@
         <p>&copy; 2024 Gabriel. Todos os direitos reservados.</p>
     </footer>
 
+    <!-- SCRIPT PARA ESCONDER A TELA DE ABERTURA -->
+    <script>
+        // Espera a página carregar completamente
+        window.addEventListener('load', () => {
+            // Define um tempo de 2.5 segundos (2500 milissegundos) para a tela sumir
+            setTimeout(() => {
+                const splash = document.getElementById('splash-screen');
+                splash.classList.add('hidden'); // Adiciona a classe que faz o fade-out
+                
+                // Remove a tela do HTML depois que a animação de fade acabar (0.8s)
+                setTimeout(() => {
+                    splash.style.display = 'none';
+                }, 800);
+            }, 2500); 
+        });
+    </script>
 </body>
 </html>
