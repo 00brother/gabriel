@@ -9,7 +9,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
     
     <style>
         :root {
@@ -114,33 +114,33 @@
             padding: 0 20px;
         }
 
-        /* GABRIEL — Bricolage Grotesque com contorno escuro (estilo hero) */
+        /* GABRIEL — Archivo Black */
         .splash-text {
-            font-family: 'Bricolage Grotesque', 'Montserrat', sans-serif;
-            font-weight: 800;
-            font-size: clamp(80px, 20vw, 240px);
-            letter-spacing: -0.035em;
+            font-family: 'Archivo Black', 'Montserrat', sans-serif;
+            font-weight: 400; /* Archivo Black só existe em 400, mas é pesado por natureza */
+            font-size: clamp(80px, 18vw, 220px);
+            letter-spacing: -0.06em;
             line-height: 0.85;
             color: var(--branco);
             text-transform: uppercase;
             display: flex;
             perspective: 900px;
-            -webkit-text-stroke: 2px var(--escuro);
-            filter: 
-                drop-shadow(4px 4px 0 var(--escuro))
+            -webkit-text-stroke: 2.5px var(--escuro);
+            filter:
+                drop-shadow(5px 5px 0 var(--escuro))
                 drop-shadow(0 0 30px rgba(255, 255, 255, 0.35));
             animation: glowPulse 3s ease-in-out infinite 1.8s;
         }
 
         @keyframes glowPulse {
             0%, 100% {
-                filter: 
-                    drop-shadow(4px 4px 0 var(--escuro))
+                filter:
+                    drop-shadow(5px 5px 0 var(--escuro))
                     drop-shadow(0 0 25px rgba(255, 255, 255, 0.3));
             }
             50% {
-                filter: 
-                    drop-shadow(4px 4px 0 var(--escuro))
+                filter:
+                    drop-shadow(5px 5px 0 var(--escuro))
                     drop-shadow(0 0 50px rgba(255, 255, 255, 0.65));
             }
         }
