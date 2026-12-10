@@ -30,6 +30,29 @@
             overflow-x: hidden;
         }
 
+        /* ---- ANIMAÇÕES GERAIS ---- */
+        @keyframes flutuar {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        @keyframes pulsar {
+            0% { box-shadow: 0 0 0 0 rgba(255, 8, 133, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(255, 8, 133, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 8, 133, 0); }
+        }
+
+        @keyframes rolarTexto {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes brilhar {
+            0%, 100% { text-shadow: 4px 4px 0px var(--pink), 0 0 20px rgba(255, 8, 133, 0.5); }
+            50% { text-shadow: 4px 4px 0px var(--pink), 0 0 40px rgba(2, 217, 250, 0.8); }
+        }
+
         /* MENU (Branco) */
         header {
             display: flex;
@@ -49,11 +72,12 @@
             color: var(--ciano);
             text-transform: uppercase;
             letter-spacing: -1px;
+            transition: 0.3s;
         }
+        
+        .logo:hover { transform: scale(1.1); }
 
-        .logo span {
-            color: var(--pink);
-        }
+        .logo span { color: var(--pink); }
 
         nav a {
             text-decoration: none;
@@ -80,22 +104,36 @@
             border-bottom: 10px solid var(--pink);
         }
 
-        /* Formas flutuantes no fundo */
+        /* Formas Flutuantes e Códigos no Fundo */
         .shape {
             position: absolute;
             border-radius: 50%;
             z-index: 0;
+            animation: flutuar 6s ease-in-out infinite;
         }
         .shape-1 {
             width: 300px; height: 300px;
             background: rgba(255, 255, 255, 0.15);
             top: -100px; left: -100px;
+            animation-delay: 0s;
         }
         .shape-2 {
-            width: 200px; height: 200px;
+            width: 250px; height: 250px;
             background: rgba(255, 8, 133, 0.2);
             bottom: -50px; right: -50px;
+            animation-delay: 2s;
         }
+        
+        .code-icon {
+            position: absolute;
+            font-size: 80px;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.3);
+            z-index: 0;
+            animation: flutuar 8s ease-in-out infinite;
+        }
+        .code-1 { top: 20%; left: 10%; animation-delay: 1s; }
+        .code-2 { top: 60%; right: 10%; animation-delay: 3s; }
 
         .hero-content {
             position: relative;
@@ -103,18 +141,18 @@
         }
 
         .hero h1 {
-            font-size: clamp(60px, 10vw, 120px);
+            font-size: clamp(60px, 12vw, 130px);
             font-weight: 900;
             text-transform: uppercase;
             letter-spacing: -3px;
             line-height: 0.9;
             color: var(--branco);
             margin-bottom: 20px;
-            text-shadow: 4px 4px 0px var(--pink);
+            animation: brilhar 3s infinite alternate;
         }
 
         .hero p {
-            font-size: 20px;
+            font-size: 22px;
             max-width: 800px;
             margin: 0 auto 50px auto;
             font-weight: 700;
@@ -123,6 +161,7 @@
             padding: 20px 30px;
             border-radius: 50px;
             line-height: 1.4;
+            backdrop-filter: blur(5px);
         }
 
         .btn-group {
@@ -142,6 +181,7 @@
             transition: all 0.3s ease;
             position: relative;
             z-index: 10;
+            cursor: pointer;
         }
 
         /* Botão Pink */
@@ -153,7 +193,7 @@
 
         .btn-pink:hover {
             transform: translateY(-5px) scale(1.05);
-            box-shadow: 0 15px 35px rgba(255, 8, 133, 0.8);
+            box-shadow: 0 15px 35px rgba(255, 8, 133, 0.9);
         }
 
         /* Botão Branco */
@@ -168,10 +208,37 @@
             background-color: var(--ciano);
             color: var(--branco);
             border: 2px solid var(--branco);
-            box-shadow: 0 15px 35px rgba(255, 255, 255, 0.6);
         }
 
-        /* SEÇÃO SERVIÇOS / O QUE FAÇO (Pink) */
+        /* LETREIRO ROLANTE (MARQUEE) */
+        .marquee-container {
+            background-color: var(--escuro);
+            color: var(--branco);
+            padding: 20px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            display: flex;
+            border-bottom: 5px solid var(--ciano);
+        }
+
+        .marquee-content {
+            display: flex;
+            animation: rolarTexto 15s linear infinite;
+        }
+
+        .marquee-content span {
+            font-size: 24px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin: 0 20px;
+            color: var(--ciano);
+        }
+        
+        .marquee-content span:nth-child(even) {
+            color: var(--pink);
+        }
+
+        /* SEÇÃO SERVIÇOS (Pink) */
         .servicos {
             padding: 120px 5%;
             background-color: var(--pink);
@@ -197,35 +264,43 @@
             margin: 0 auto;
         }
 
-        /* Cartões (Branco) */
+        /* Cartões (Branco) com Efeito 3D */
         .card {
             background: var(--branco);
             border-radius: 40px;
             padding: 50px 40px;
-            transition: all 0.4s ease;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Efeito de mola */
             box-shadow: 0 20px 40px rgba(0,0,0,0.15);
             border-bottom: 8px solid var(--ciano);
             position: relative;
             text-align: center;
+            cursor: pointer;
         }
 
         .card:hover {
-            transform: translateY(-15px);
-            box-shadow: 0 30px 50px rgba(2, 217, 250, 0.5);
-            border-bottom: 8px solid var(--pink);
+            transform: translateY(-20px) scale(1.05) rotate(2deg);
+            box-shadow: 0 40px 60px rgba(2, 217, 250, 0.6);
+            border-bottom: 8px solid var(--escuro);
         }
 
         .card .icone {
-            width: 80px;
-            height: 80px;
+            width: 100px;
+            height: 100px;
             background-color: var(--ciano);
-            border-radius: 25px;
+            border-radius: 30px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 35px;
+            font-size: 50px;
             margin: 0 auto 30px auto;
             box-shadow: 0 10px 20px rgba(2, 217, 250, 0.5);
+            transition: 0.4s;
+        }
+
+        .card:hover .icone {
+            background-color: var(--pink);
+            transform: rotate(360deg); /* Roda o ícone no hover */
+            box-shadow: 0 10px 20px rgba(255, 8, 133, 0.5);
         }
 
         .card h3 {
@@ -250,6 +325,7 @@
             padding: 120px 5%;
             text-align: center;
             position: relative;
+            overflow: hidden;
         }
 
         .contato h2 {
@@ -259,6 +335,8 @@
             text-transform: uppercase;
             letter-spacing: -2px;
             text-shadow: 4px 4px 0px var(--pink);
+            position: relative;
+            z-index: 2;
         }
 
         .contato p {
@@ -269,6 +347,16 @@
             display: inline-block;
             padding: 10px 30px;
             border-radius: 50px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Botão de Contato Pulsante */
+        .btn-contato {
+            animation: pulsar 2s infinite;
+            display: inline-block;
+            position: relative;
+            z-index: 2;
         }
 
         /* RODAPÉ (Branco) */
@@ -288,8 +376,9 @@
             header { flex-direction: column; gap: 20px; }
             nav a { margin: 0 10px; font-size: 13px; }
             .hero { padding: 100px 5% 80px 5%; }
-            .hero h1 { text-shadow: 3px 3px 0px var(--pink); }
+            .hero h1 { font-size: 50px; text-shadow: 3px 3px 0px var(--pink); }
             .card { padding: 30px; }
+            .code-icon { display: none; } /* Esconde os códigos no celular para não poluir */
         }
     </style>
 </head>
@@ -307,13 +396,14 @@
 
     <!-- Capa do Site (Ciano) -->
     <section class="hero" id="inicio">
+        <!-- Formas e Códigos Animados no fundo -->
         <div class="shape shape-1"></div>
         <div class="shape shape-2"></div>
+        <div class="code-icon code-1">&lt;/&gt;</div>
+        <div class="code-icon code-2">{ }</div>
         
         <div class="hero-content">
-            <!-- Seu nome no lugar do "Ignite" -->
             <h1>Gabriel</h1>
-            <!-- Suas informações no lugar do texto fictício -->
             <p>Faço Front-end, One Page e Web Page.<br>Ajudo na construção de projetos digitais.</p>
             <div class="btn-group">
                 <a href="#servicos" class="btn btn-pink">Ver Serviços</a>
@@ -321,6 +411,20 @@
             </div>
         </div>
     </section>
+
+    <!-- Letreiro Animado -->
+    <div class="marquee-container">
+        <div class="marquee-content">
+            <span>✦ FRONT-END</span>
+            <span>✦ ONE PAGE</span>
+            <span>✦ WEB PAGE</span>
+            <span>✦ CRIAÇÃO DE PROJETOS</span>
+            <span>✦ FRONT-END</span>
+            <span>✦ ONE PAGE</span>
+            <span>✦ WEB PAGE</span>
+            <span>✦ CRIAÇÃO DE PROJETOS</span>
+        </div>
+    </div>
 
     <!-- Seção de Serviços (Pink) -->
     <section class="servicos" id="servicos">
@@ -336,16 +440,16 @@
 
             <!-- Card One Page -->
             <div class="card">
-                <div class="icone">📄</div>
+                <div class="icone">⚡</div>
                 <h3>One Page</h3>
-                <p>Criação de sites de página única, diretos ao ponto, com design incrível e navegação fluida.</p>
+                <p>Criação de sites de página única, diretos ao ponto, com design incrível e navegação super fluida.</p>
             </div>
 
             <!-- Card Web Page -->
             <div class="card">
                 <div class="icone">🌐</div>
                 <h3>Web Page</h3>
-                <p>Construção de páginas web completas e funcionais para tirar o seu projeto do papel.</p>
+                <p>Construção de páginas web completas e funcionais, ajudando a tirar o seu projeto do papel.</p>
             </div>
 
         </div>
@@ -353,12 +457,16 @@
 
     <!-- Contato (Ciano) -->
     <section class="contato" id="contato">
+        <!-- Formas animadas no fundo do contato -->
+        <div class="shape shape-1" style="left: auto; right: -100px; top: -100px; animation-delay: 1s;"></div>
+        <div class="shape shape-2" style="left: -50px; right: auto; bottom: -50px; animation-delay: 3s;"></div>
+
         <h2>Vamos Construir Juntos?</h2>
         <br>
         <p>Me chame para ajudarmos no seu projeto.</p>
         <br><br>
         <!-- Lembre-se de trocar o e-mail abaixo para o seu -->
-        <a href="mailto:seuemail@exemplo.com" class="btn btn-pink">Enviar E-mail</a>
+        <a href="mailto:seuemail@exemplo.com" class="btn btn-pink btn-contato">Enviar E-mail</a>
     </section>
 
     <!-- Rodapé -->
