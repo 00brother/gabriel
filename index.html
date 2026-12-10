@@ -30,10 +30,10 @@
             overflow-x: hidden;
         }
 
-        /* ---- ANIMAÇÕES GERAIS ---- */
+        /* ---- ANIMAÇÕES ---- */
         @keyframes flutuar {
             0% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-20px) rotate(10deg); }
+            50% { transform: translateY(-25px) rotate(10deg); }
             100% { transform: translateY(0px) rotate(0deg); }
         }
 
@@ -53,7 +53,7 @@
             50% { text-shadow: 4px 4px 0px var(--pink), 0 0 40px rgba(2, 217, 250, 0.8); }
         }
 
-        /* MENU (Branco) */
+        /* MENU */
         header {
             display: flex;
             justify-content: space-between;
@@ -75,8 +75,7 @@
             transition: 0.3s;
         }
         
-        .logo:hover { transform: scale(1.1); }
-
+        .logo:hover { transform: scale(1.1) rotate(-5deg); }
         .logo span { color: var(--pink); }
 
         nav a {
@@ -104,18 +103,20 @@
             border-bottom: 10px solid var(--pink);
         }
 
-        /* Formas Flutuantes e Códigos no Fundo */
-        .shape {
+        /* Formas e Bichinhos Flutuantes */
+        .floating-element {
             position: absolute;
-            border-radius: 50%;
             z-index: 0;
             animation: flutuar 6s ease-in-out infinite;
+            user-select: none;
+        }
+        .shape {
+            border-radius: 50%;
         }
         .shape-1 {
             width: 300px; height: 300px;
             background: rgba(255, 255, 255, 0.15);
             top: -100px; left: -100px;
-            animation-delay: 0s;
         }
         .shape-2 {
             width: 250px; height: 250px;
@@ -124,16 +125,15 @@
             animation-delay: 2s;
         }
         
-        .code-icon {
-            position: absolute;
-            font-size: 80px;
-            font-weight: 900;
-            color: rgba(255, 255, 255, 0.3);
-            z-index: 0;
-            animation: flutuar 8s ease-in-out infinite;
+        /* Bichinhos no fundo */
+        .animal-bg {
+            font-size: 60px;
+            opacity: 0.8;
         }
-        .code-1 { top: 20%; left: 10%; animation-delay: 1s; }
-        .code-2 { top: 60%; right: 10%; animation-delay: 3s; }
+        .an-1 { top: 15%; left: 10%; animation-delay: 0.5s; }
+        .an-2 { top: 20%; right: 15%; animation-delay: 1.5s; font-size: 80px;}
+        .an-3 { bottom: 15%; left: 20%; animation-delay: 3s; }
+        .an-4 { bottom: 10%; right: 10%; animation-delay: 2.5s; font-size: 70px;}
 
         .hero-content {
             position: relative;
@@ -152,16 +152,17 @@
         }
 
         .hero p {
-            font-size: 22px;
-            max-width: 800px;
+            font-size: 20px;
+            max-width: 850px;
             margin: 0 auto 50px auto;
             font-weight: 700;
             color: var(--branco);
-            background: rgba(0,0,0,0.15);
+            background: rgba(0,0,0,0.2);
             padding: 20px 30px;
             border-radius: 50px;
-            line-height: 1.4;
+            line-height: 1.5;
             backdrop-filter: blur(5px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
         }
 
         .btn-group {
@@ -184,7 +185,6 @@
             cursor: pointer;
         }
 
-        /* Botão Pink */
         .btn-pink {
             background-color: var(--pink);
             color: var(--branco);
@@ -196,7 +196,6 @@
             box-shadow: 0 15px 35px rgba(255, 8, 133, 0.9);
         }
 
-        /* Botão Branco */
         .btn-branco {
             background-color: var(--branco);
             color: var(--ciano);
@@ -210,7 +209,7 @@
             border: 2px solid var(--branco);
         }
 
-        /* LETREIRO ROLANTE (MARQUEE) */
+        /* LETREIRO ROLANTE */
         .marquee-container {
             background-color: var(--escuro);
             color: var(--branco);
@@ -223,7 +222,7 @@
 
         .marquee-content {
             display: flex;
-            animation: rolarTexto 15s linear infinite;
+            animation: rolarTexto 18s linear infinite;
         }
 
         .marquee-content span {
@@ -264,12 +263,12 @@
             margin: 0 auto;
         }
 
-        /* Cartões (Branco) com Efeito 3D */
+        /* Cartões (Branco) */
         .card {
             background: var(--branco);
             border-radius: 40px;
             padding: 50px 40px;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Efeito de mola */
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             box-shadow: 0 20px 40px rgba(0,0,0,0.15);
             border-bottom: 8px solid var(--ciano);
             position: relative;
@@ -278,7 +277,7 @@
         }
 
         .card:hover {
-            transform: translateY(-20px) scale(1.05) rotate(2deg);
+            transform: translateY(-15px) scale(1.03) rotate(1deg);
             box-shadow: 0 40px 60px rgba(2, 217, 250, 0.6);
             border-bottom: 8px solid var(--escuro);
         }
@@ -299,12 +298,12 @@
 
         .card:hover .icone {
             background-color: var(--pink);
-            transform: rotate(360deg); /* Roda o ícone no hover */
+            transform: rotate(360deg) scale(1.1); /* Roda o bichinho/ícone no hover */
             box-shadow: 0 10px 20px rgba(255, 8, 133, 0.5);
         }
 
         .card h3 {
-            font-size: 28px;
+            font-size: 26px;
             margin-bottom: 15px;
             color: var(--pink);
             font-weight: 900;
@@ -349,9 +348,9 @@
             border-radius: 50px;
             position: relative;
             z-index: 2;
+            backdrop-filter: blur(5px);
         }
 
-        /* Botão de Contato Pulsante */
         .btn-contato {
             animation: pulsar 2s infinite;
             display: inline-block;
@@ -359,7 +358,7 @@
             z-index: 2;
         }
 
-        /* RODAPÉ (Branco) */
+        /* RODAPÉ */
         footer {
             background-color: var(--branco);
             color: var(--ciano);
@@ -371,14 +370,14 @@
             border-top: 5px solid var(--pink);
         }
 
-        /* Responsividade para Celulares */
+        /* Responsividade */
         @media (max-width: 768px) {
             header { flex-direction: column; gap: 20px; }
             nav a { margin: 0 10px; font-size: 13px; }
             .hero { padding: 100px 5% 80px 5%; }
-            .hero h1 { font-size: 50px; text-shadow: 3px 3px 0px var(--pink); }
+            .hero h1 { font-size: 60px; }
             .card { padding: 30px; }
-            .code-icon { display: none; } /* Esconde os códigos no celular para não poluir */
+            .animal-bg { font-size: 40px; opacity: 0.5; } /* Bichinhos menores no celular */
         }
     </style>
 </head>
@@ -396,15 +395,19 @@
 
     <!-- Capa do Site (Ciano) -->
     <section class="hero" id="inicio">
-        <!-- Formas e Códigos Animados no fundo -->
-        <div class="shape shape-1"></div>
-        <div class="shape shape-2"></div>
-        <div class="code-icon code-1">&lt;/&gt;</div>
-        <div class="code-icon code-2">{ }</div>
+        <!-- Formas e Bichinhos Animados no fundo -->
+        <div class="floating-element shape shape-1"></div>
+        <div class="floating-element shape shape-2"></div>
+        <div class="floating-element animal-bg an-1">🦊</div>
+        <div class="floating-element animal-bg an-2">🐼</div>
+        <div class="floating-element animal-bg an-3">🐸</div>
+        <div class="floating-element animal-bg an-4">🐶</div>
         
         <div class="hero-content">
             <h1>Gabriel</h1>
-            <p>Faço Front-end, One Page e Web Page.<br>Ajudo na construção de projetos digitais.</p>
+            <!-- Suas novas informações aqui -->
+            <p>Faço Front-end, One Page e Web Page.<br>
+            Coloco seu site no <b>Google e Google Maps</b>, melhoro o desempenho do alcance dos seus serviços e <b>faço a diferença</b> no seu projeto!</p>
             <div class="btn-group">
                 <a href="#servicos" class="btn btn-pink">Ver Serviços</a>
                 <a href="#contato" class="btn btn-branco">Falar Comigo</a>
@@ -418,11 +421,16 @@
             <span>✦ FRONT-END</span>
             <span>✦ ONE PAGE</span>
             <span>✦ WEB PAGE</span>
-            <span>✦ CRIAÇÃO DE PROJETOS</span>
+            <span>✦ GOOGLE & MAPS</span>
+            <span>✦ ALCANCE & DESEMPENHO</span>
+            <span>✦ FAÇO A DIFERENÇA</span>
+            <!-- Repetição para o efeito infinito -->
             <span>✦ FRONT-END</span>
             <span>✦ ONE PAGE</span>
             <span>✦ WEB PAGE</span>
-            <span>✦ CRIAÇÃO DE PROJETOS</span>
+            <span>✦ GOOGLE & MAPS</span>
+            <span>✦ ALCANCE & DESEMPENHO</span>
+            <span>✦ FAÇO A DIFERENÇA</span>
         </div>
     </div>
 
@@ -452,21 +460,43 @@
                 <p>Construção de páginas web completas e funcionais, ajudando a tirar o seu projeto do papel.</p>
             </div>
 
+            <!-- Card Google e Maps -->
+            <div class="card">
+                <div class="icone">🗺️</div>
+                <h3>Google & Maps</h3>
+                <p>Coloco o seu site no Google e no Google Maps para que os seus clientes encontrem você com facilidade.</p>
+            </div>
+
+            <!-- Card Alcance e Desempenho -->
+            <div class="card">
+                <div class="icone">🚀</div>
+                <h3>Alcance</h3>
+                <p>Melhoro o desempenho e o alcance dos serviços da sua empresa, atraindo mais olhares para o seu negócio.</p>
+            </div>
+
+            <!-- Card Faço a Diferença -->
+            <div class="card">
+                <div class="icone">🐼</div>
+                <h3>Faço a Diferença</h3>
+                <p>Não entrego apenas código. Meu compromisso é fazer a diferença real no seu projeto e nos seus resultados.</p>
+            </div>
+
         </div>
     </section>
 
     <!-- Contato (Ciano) -->
     <section class="contato" id="contato">
-        <!-- Formas animadas no fundo do contato -->
-        <div class="shape shape-1" style="left: auto; right: -100px; top: -100px; animation-delay: 1s;"></div>
-        <div class="shape shape-2" style="left: -50px; right: auto; bottom: -50px; animation-delay: 3s;"></div>
+        <!-- Mais bichinhos no fundo da seção de contato -->
+        <div class="floating-element shape shape-1" style="left: auto; right: -100px; top: -100px; animation-delay: 1s;"></div>
+        <div class="floating-element animal-bg" style="left: 5%; bottom: 10%; font-size: 80px; animation-delay: 0s;">🐱</div>
+        <div class="floating-element animal-bg" style="right: 10%; top: 20%; font-size: 70px; animation-delay: 2s;">🐸</div>
 
         <h2>Vamos Construir Juntos?</h2>
         <br>
-        <p>Me chame para ajudarmos no seu projeto.</p>
+        <p>Me chame para ajudarmos no seu projeto e aumentar seu alcance!</p>
         <br><br>
         <!-- Lembre-se de trocar o e-mail abaixo para o seu -->
-        <a href="mailto:seuemail@exemplo.com" class="btn btn-pink btn-contato">Enviar E-mail</a>
+        <a href="mailto:seuemail@exemplo.com" class="btn btn-pink btn-contato">Enviar E-mail 🚀</a>
     </section>
 
     <!-- Rodapé -->
