@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gabriel | Portfólio Criativo</title>
+    <title>Gabriel | Front-end & Web</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
-        /* Cores Atualizadas */
+        /* Cores do seu portfólio */
         :root {
             --ciano: #02d9fa;
             --pink: #ff0885;
@@ -30,7 +30,7 @@
             overflow-x: hidden;
         }
 
-        /* MENU (20% Branco) */
+        /* MENU (Branco) */
         header {
             display: flex;
             justify-content: space-between;
@@ -40,7 +40,7 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            box-shadow: 0 5px 20px rgba(2, 217, 250, 0.3); /* Sombra ciano ajustada */
+            box-shadow: 0 5px 20px rgba(2, 217, 250, 0.3);
         }
 
         .logo {
@@ -67,10 +67,10 @@
 
         nav a:hover {
             color: var(--pink);
-            text-shadow: 0 0 10px rgba(255, 8, 133, 0.5); /* Glow pink ajustado */
+            text-shadow: 0 0 10px rgba(255, 8, 133, 0.5);
         }
 
-        /* SEÇÃO HERO (40% Ciano) */
+        /* SEÇÃO HERO (Ciano) */
         .hero {
             background-color: var(--ciano);
             padding: 150px 5% 120px 5%;
@@ -93,7 +93,7 @@
         }
         .shape-2 {
             width: 200px; height: 200px;
-            background: rgba(255, 8, 133, 0.2); /* Pink transparente ajustado */
+            background: rgba(255, 8, 133, 0.2);
             bottom: -50px; right: -50px;
         }
 
@@ -103,25 +103,26 @@
         }
 
         .hero h1 {
-            font-size: clamp(50px, 8vw, 100px);
+            font-size: clamp(60px, 10vw, 120px);
             font-weight: 900;
             text-transform: uppercase;
             letter-spacing: -3px;
             line-height: 0.9;
             color: var(--branco);
             margin-bottom: 20px;
-            text-shadow: 4px 4px 0px var(--pink); /* Sombra dura pink */
+            text-shadow: 4px 4px 0px var(--pink);
         }
 
         .hero p {
             font-size: 20px;
-            max-width: 700px;
+            max-width: 800px;
             margin: 0 auto 50px auto;
             font-weight: 700;
             color: var(--branco);
-            background: rgba(0,0,0,0.15); /* Fundo escuro translúcido para dar contraste no ciano claro */
-            padding: 15px 30px;
+            background: rgba(0,0,0,0.15);
+            padding: 20px 30px;
             border-radius: 50px;
+            line-height: 1.4;
         }
 
         .btn-group {
@@ -147,7 +148,7 @@
         .btn-pink {
             background-color: var(--pink);
             color: var(--branco);
-            box-shadow: 0 10px 25px rgba(255, 8, 133, 0.6); /* Glow Pink */
+            box-shadow: 0 10px 25px rgba(255, 8, 133, 0.6);
         }
 
         .btn-pink:hover {
@@ -170,8 +171,8 @@
             box-shadow: 0 15px 35px rgba(255, 255, 255, 0.6);
         }
 
-        /* SEÇÃO PROJETOS (40% Pink) */
-        .projetos {
+        /* SEÇÃO SERVIÇOS / O QUE FAÇO (Pink) */
+        .servicos {
             padding: 120px 5%;
             background-color: var(--pink);
             position: relative;
@@ -185,10 +186,10 @@
             margin-bottom: 70px;
             color: var(--branco);
             letter-spacing: -2px;
-            text-shadow: 3px 3px 0px var(--ciano); /* Sombra ciano */
+            text-shadow: 3px 3px 0px var(--ciano);
         }
 
-        .grid-projetos {
+        .grid-servicos {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 40px;
@@ -196,7 +197,7 @@
             margin: 0 auto;
         }
 
-        /* Cartões de Projeto (20% Branco) */
+        /* Cartões (Branco) */
         .card {
             background: var(--branco);
             border-radius: 40px;
@@ -205,11 +206,12 @@
             box-shadow: 0 20px 40px rgba(0,0,0,0.15);
             border-bottom: 8px solid var(--ciano);
             position: relative;
+            text-align: center;
         }
 
         .card:hover {
             transform: translateY(-15px);
-            box-shadow: 0 30px 50px rgba(2, 217, 250, 0.5); /* Glow ciano ajustado */
+            box-shadow: 0 30px 50px rgba(2, 217, 250, 0.5);
             border-bottom: 8px solid var(--pink);
         }
 
@@ -222,7 +224,7 @@
             align-items: center;
             justify-content: center;
             font-size: 35px;
-            margin-bottom: 30px;
+            margin: 0 auto 30px auto;
             box-shadow: 0 10px 20px rgba(2, 217, 250, 0.5);
         }
 
@@ -241,7 +243,7 @@
             font-size: 16px;
         }
 
-        /* SEÇÃO CONTATO (40% Ciano) */
+        /* SEÇÃO CONTATO (Ciano) */
         .contato {
             background-color: var(--ciano);
             color: var(--branco);
@@ -256,7 +258,7 @@
             margin-bottom: 20px;
             text-transform: uppercase;
             letter-spacing: -2px;
-            text-shadow: 4px 4px 0px var(--pink); /* Sombra pink */
+            text-shadow: 4px 4px 0px var(--pink);
         }
 
         .contato p {
@@ -269,7 +271,7 @@
             border-radius: 50px;
         }
 
-        /* RODAPÉ (20% Branco) */
+        /* RODAPÉ (Branco) */
         footer {
             background-color: var(--branco);
             color: var(--ciano);
@@ -298,61 +300,64 @@
         <div class="logo">Gabriel<span>.</span></div>
         <nav>
             <a href="#inicio">Início</a>
-            <a href="#projetos">Projetos</a>
+            <a href="#servicos">O que faço</a>
             <a href="#contato">Contato</a>
         </nav>
     </header>
 
-    <!-- Capa do Site (Ciano Neon) -->
+    <!-- Capa do Site (Ciano) -->
     <section class="hero" id="inicio">
         <div class="shape shape-1"></div>
         <div class="shape shape-2"></div>
         
         <div class="hero-content">
-            <h1>Ignite<br>Gabriel</h1>
-            <p>Design Criativo & Comunicação Visual. Transformo ideias em experiências vibrantes.</p>
+            <!-- Seu nome no lugar do "Ignite" -->
+            <h1>Gabriel</h1>
+            <!-- Suas informações no lugar do texto fictício -->
+            <p>Faço Front-end, One Page e Web Page.<br>Ajudo na construção de projetos digitais.</p>
             <div class="btn-group">
-                <a href="#projetos" class="btn btn-pink">Start Project</a>
-                <a href="#projetos" class="btn btn-branco">Portfólio</a>
+                <a href="#servicos" class="btn btn-pink">Ver Serviços</a>
+                <a href="#contato" class="btn btn-branco">Falar Comigo</a>
             </div>
         </div>
     </section>
 
-    <!-- Seus Trabalhos (Pink Neon) -->
-    <section class="projetos" id="projetos">
-        <h2 class="titulo-secao">Meus Projetos</h2>
-        <div class="grid-projetos">
+    <!-- Seção de Serviços (Pink) -->
+    <section class="servicos" id="servicos">
+        <h2 class="titulo-secao">O Que Eu Faço</h2>
+        <div class="grid-servicos">
             
-            <!-- Card 1 -->
+            <!-- Card Front-end -->
             <div class="card">
-                <div class="icone">🚀</div>
-                <h3>Projeto Alpha</h3>
-                <p>Design de interface moderna e interativa para uma startup de tecnologia focada em alta performance.</p>
+                <div class="icone">💻</div>
+                <h3>Front-end</h3>
+                <p>Desenvolvimento de interfaces modernas, responsivas e focadas na melhor experiência para o usuário.</p>
             </div>
 
-            <!-- Card 2 -->
+            <!-- Card One Page -->
             <div class="card">
-                <div class="icone">💡</div>
-                <h3>Buzz Creative</h3>
-                <p>Desenvolvimento de identidade visual marcante e ousada focada no engajamento do público jovem.</p>
+                <div class="icone">📄</div>
+                <h3>One Page</h3>
+                <p>Criação de sites de página única, diretos ao ponto, com design incrível e navegação fluida.</p>
             </div>
 
-            <!-- Card 3 -->
+            <!-- Card Web Page -->
             <div class="card">
-                <div class="icone">🎨</div>
-                <h3>Web Design 3D</h3>
-                <p>Exploração de elementos tridimensionais, texturas e cores vibrantes para páginas web de alto impacto.</p>
+                <div class="icone">🌐</div>
+                <h3>Web Page</h3>
+                <p>Construção de páginas web completas e funcionais para tirar o seu projeto do papel.</p>
             </div>
 
         </div>
     </section>
 
-    <!-- Contato (Ciano Neon) -->
+    <!-- Contato (Ciano) -->
     <section class="contato" id="contato">
-        <h2>Vamos Trabalhar Juntos?</h2>
+        <h2>Vamos Construir Juntos?</h2>
         <br>
-        <p>Entre em contato para tirarmos sua ideia do papel.</p>
+        <p>Me chame para ajudarmos no seu projeto.</p>
         <br><br>
+        <!-- Lembre-se de trocar o e-mail abaixo para o seu -->
         <a href="mailto:seuemail@exemplo.com" class="btn btn-pink">Enviar E-mail</a>
     </section>
 
