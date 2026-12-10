@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gabriel | Front-end & Web</title>
-    <!-- Fontes: Montserrat para o site e Bebas Neue para a abertura -->
+    <!-- Fonte Montserrat usada em todo o site (incluindo a abertura) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
     
     <style>
         /* Cores do portfólio */
@@ -32,7 +32,7 @@
             overflow-x: hidden;
         }
 
-        /* ---- TELA DE ABERTURA (SPLASH SCREEN PREMIUM) ---- */
+        /* ---- TELA DE ABERTURA (SPLASH SCREEN) ---- */
         #splash-screen {
             position: fixed;
             top: 0;
@@ -93,7 +93,7 @@
             transform: translate(-50%, -50%);
             animation: floatCloud 4s ease-in-out infinite alternate, aparecerNuvem 1s ease forwards;
             box-shadow: 0 15px 35px rgba(0,0,0,0.1), inset 0 -10px 20px rgba(0,0,0,0.05);
-            opacity: 0; /* Começa invisível para animar */
+            opacity: 0; 
         }
 
         /* Bolinhas que formam a nuvem */
@@ -119,14 +119,14 @@
             right: 15%;
         }
 
-        /* TÍTULO COM NOVA FONTE (BEBAS NEUE) */
+        /* TÍTULO COM A MESMA FONTE DO SITE (MONTSERRAT 900) */
         .splash-text {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: clamp(100px, 22vw, 280px);
-            font-weight: 400;
+            font-family: 'Montserrat', sans-serif; /* Fonte alterada */
+            font-size: clamp(70px, 18vw, 220px);
+            font-weight: 900; /* Peso máximo igual ao título */
             color: var(--branco);
             text-transform: uppercase;
-            letter-spacing: 10px;
+            letter-spacing: -5px; /* Letras mais juntinhas estilo moderno */
             line-height: 1;
             text-align: center;
             position: relative;
@@ -144,23 +144,13 @@
             animation: correr 1.5s cubic-bezier(0.19, 1, 0.22, 1) forwards;
         }
 
-        .splash-loader {
-            font-size: 90px;
-            margin-top: 20px;
-            position: relative;
-            z-index: 3;
-            filter: drop-shadow(0 10px 10px rgba(0,0,0,0.3));
-            opacity: 0;
-            animation: aparecerLoader 0.5s ease 1.5s forwards, bounceLoader 0.6s infinite alternate 2.0s;
-        }
-
         /* Barra de carregamento elegante */
         .splash-bar-container {
             width: 250px;
             height: 8px;
             background: rgba(0, 0, 0, 0.2);
             border-radius: 10px;
-            margin-top: 40px;
+            margin-top: 40px; /* Ajustado já que o bichinho saiu */
             overflow: hidden;
             position: relative;
             z-index: 3;
@@ -195,11 +185,6 @@
         }
 
         @keyframes aparecerLoader { to { opacity: 1; } }
-        
-        @keyframes bounceLoader {
-            0% { transform: translateY(0) scale(1); }
-            100% { transform: translateY(-30px) scale(1.05); }
-        }
 
         @keyframes carregarBarra {
             0% { width: 0%; }
@@ -597,6 +582,7 @@
             .btn { width: 100%; text-align: center; }
             .contact-info { padding: 20px; width: 90%; }
             .contact-info p { font-size: 14px; word-break: break-all; }
+            .splash-text { letter-spacing: -3px; }
         }
     </style>
 </head>
@@ -608,7 +594,8 @@
         <div class="cloud"></div>
         
         <div class="splash-text">Gabriel</div>
-        <div class="splash-loader">🐼</div>
+        
+        <!-- Barra de carregamento -->
         <div class="splash-bar-container">
             <div class="splash-bar"></div>
         </div>
