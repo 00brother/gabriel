@@ -37,13 +37,15 @@
             left: 0;
             width: 100%;
             height: 100vh;
-            background-color: var(--escuro);
+            /* DIVISÃO DIAGONAL: Pink 50% e Ciano 50% */
+            background: linear-gradient(135deg, var(--pink) 50%, var(--ciano) 50%);
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             z-index: 9999;
             transition: opacity 0.8s ease, visibility 0.8s ease;
+            overflow: hidden;
         }
 
         #splash-screen.hidden {
@@ -51,29 +53,53 @@
             visibility: hidden;
         }
 
-        /* TÍTULO DA ABERTURA BEM MAIOR */
+        /* TÍTULO DA ABERTURA CORRENDO */
         .splash-text {
-            font-size: clamp(80px, 18vw, 200px); /* Aumentado drasticamente */
+            font-size: clamp(80px, 18vw, 200px);
             font-weight: 900;
             color: var(--branco);
             text-transform: uppercase;
-            letter-spacing: 10px;
-            margin-bottom: 20px;
+            letter-spacing: 5px;
             text-align: center;
             line-height: 1;
-            /* Sombra mais grossa para combinar com o tamanho */
-            text-shadow: 6px 6px 0 var(--pink), -6px -6px 0 var(--ciano); 
-            animation: pulseSplash 1.5s infinite alternate;
+            /* Sombra escura para dar contraste no Pink e no Ciano */
+            text-shadow: 6px 6px 0 var(--escuro);
+            
+            /* Animação de correr */
+            opacity: 0;
+            transform: translateX(-150vw);
+            animation: correr 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
         }
 
         .splash-loader {
-            font-size: 90px; /* Bichinho maior também */
-            animation: bounceLoader 0.6s infinite alternate;
+            font-size: 90px;
+            margin-top: 20px;
+            /* O panda só aparece depois que o nome chega */
+            opacity: 0;
+            animation: aparecerLoader 0.5s ease 1.2s forwards, bounceLoader 0.6s infinite alternate 1.7s;
         }
 
-        @keyframes pulseSplash {
-            0% { transform: scale(1); }
-            100% { transform: scale(1.08); }
+        /* Animação do nome correndo */
+        @keyframes correr {
+            0% {
+                transform: translateX(-150vw) skewX(-30deg) scaleX(1.5);
+                opacity: 0;
+            }
+            60% {
+                transform: translateX(5vw) skewX(10deg) scaleX(1);
+                opacity: 1;
+            }
+            80% {
+                transform: translateX(-2vw) skewX(-5deg);
+            }
+            100% {
+                transform: translateX(0) skewX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes aparecerLoader {
+            to { opacity: 1; }
         }
 
         @keyframes bounceLoader {
@@ -81,7 +107,7 @@
             100% { transform: translateY(-40px); }
         }
 
-        /* ---- ANIMAÇÕES GERAIS ---- */
+        /* ---- ANIMAÇÕES GERAIS DO SITE ---- */
         @keyframes flutuar {
             0% { transform: translateY(0px) rotate(0deg); }
             50% { transform: translateY(-25px) rotate(10deg); }
@@ -232,13 +258,14 @@
         }
 
         /* Delay individual para cada letra (G-A-B-R-I-E-L) */
-        .hero h1 .letter:nth-child(1) { animation-delay: 2.5s; }
-        .hero h1 .letter:nth-child(2) { animation-delay: 2.6s; }
-        .hero h1 .letter:nth-child(3) { animation-delay: 2.7s; }
-        .hero h1 .letter:nth-child(4) { animation-delay: 2.8s; }
-        .hero h1 .letter:nth-child(5) { animation-delay: 2.9s; }
-        .hero h1 .letter:nth-child(6) { animation-delay: 3.0s; }
-        .hero h1 .letter:nth-child(7) { animation-delay: 3.1s; }
+        /* Aumentei o delay para 3s para dar tempo da animação de correr terminar */
+        .hero h1 .letter:nth-child(1) { animation-delay: 3.0s; }
+        .hero h1 .letter:nth-child(2) { animation-delay: 3.1s; }
+        .hero h1 .letter:nth-child(3) { animation-delay: 3.2s; }
+        .hero h1 .letter:nth-child(4) { animation-delay: 3.3s; }
+        .hero h1 .letter:nth-child(5) { animation-delay: 3.4s; }
+        .hero h1 .letter:nth-child(6) { animation-delay: 3.5s; }
+        .hero h1 .letter:nth-child(7) { animation-delay: 3.6s; }
 
         .hero p {
             font-size: 20px;
@@ -253,7 +280,7 @@
             backdrop-filter: blur(5px);
             border: 2px solid rgba(255, 255, 255, 0.3);
             opacity: 0;
-            animation: aparecer 1s ease 3.5s forwards;
+            animation: aparecer 1s ease 4.0s forwards;
         }
 
         @keyframes aparecer { to { opacity: 1; } }
@@ -264,7 +291,7 @@
             gap: 20px;
             flex-wrap: wrap;
             opacity: 0;
-            animation: aparecer 1s ease 3.7s forwards;
+            animation: aparecer 1s ease 4.2s forwards;
         }
 
         .btn {
@@ -481,7 +508,7 @@
 </head>
 <body>
 
-    <!-- TELA DE ABERTURA (SPLASH SCREEN) -->
+    <!-- TELA DE ABERTURA (SPLASH SCREEN DIAGONAL) -->
     <div id="splash-screen">
         <div class="splash-text">Gabriel</div>
         <div class="splash-loader">🐼</div>
@@ -612,6 +639,7 @@
     <!-- SCRIPT PARA ESCONDER A TELA DE ABERTURA -->
     <script>
         window.addEventListener('load', () => {
+            // Aumentei o tempo para 3.5 segundos para dar tempo do nome "correr" e do panda pular
             setTimeout(() => {
                 const splash = document.getElementById('splash-screen');
                 splash.classList.add('hidden');
@@ -619,7 +647,7 @@
                 setTimeout(() => {
                     splash.style.display = 'none';
                 }, 800);
-            }, 2500); 
+            }, 3500); 
         });
     </script>
 </body>
