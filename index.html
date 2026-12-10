@@ -6,13 +6,12 @@
     <title>Portfólio - Gabriel</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
-        /* Definição das cores baseadas na sua imagem */
+        /* Cores exatas da sua imagem */
         :root {
             --ciano: #40C3D6;
             --branco: #FFFFFF;
             --pink: #EC3F97;
             --texto-escuro: #1A202C;
-            --texto-claro: #F8F9FA;
         }
 
         * {
@@ -28,21 +27,21 @@
             line-height: 1.6;
         }
 
-        /* Topo / Navegação */
+        /* MENU (20% Branco) */
         header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 20px 5%;
             background-color: var(--branco);
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
             position: sticky;
             top: 0;
             z-index: 100;
         }
 
         .logo {
-            font-size: 24px;
+            font-size: 28px;
             font-weight: 900;
             color: var(--ciano);
             text-transform: uppercase;
@@ -62,21 +61,21 @@
         }
 
         nav a:hover {
-            color: var(--pink);
+            color: var(--ciano);
         }
 
-        /* Seção Principal (Hero) */
+        /* SEÇÃO HERO (40% Ciano) */
         .hero {
             background-color: var(--ciano);
-            padding: 100px 5%;
+            padding: 120px 5%;
             text-align: center;
-            border-bottom-left-radius: 50px;
-            border-bottom-right-radius: 50px;
+            border-bottom-left-radius: 60px;
+            border-bottom-right-radius: 60px;
             color: var(--branco);
         }
 
         .hero h1 {
-            font-size: 60px;
+            font-size: 70px;
             font-weight: 900;
             text-transform: uppercase;
             letter-spacing: -1px;
@@ -86,38 +85,39 @@
 
         .hero h1 .destaque {
             color: var(--pink);
-            -webkit-text-stroke: 2px var(--branco); /* Efeito de contorno branco */
+            -webkit-text-stroke: 3px var(--branco);
         }
 
         .hero p {
-            font-size: 18px;
-            max-width: 600px;
+            font-size: 20px;
+            max-width: 650px;
             margin: 0 auto 40px auto;
-            font-weight: 400;
+            font-weight: 700;
         }
 
-        /* Botões */
         .btn-group {
             display: flex;
             justify-content: center;
-            gap: 15px;
+            gap: 20px;
             flex-wrap: wrap;
         }
 
         .btn {
-            padding: 15px 30px;
-            border-radius: 50px; /* Bordas bem arredondadas como na imagem */
+            padding: 18px 40px;
+            border-radius: 50px;
             text-decoration: none;
-            font-weight: 700;
-            font-size: 14px;
+            font-weight: 900;
+            font-size: 16px;
             text-transform: uppercase;
             transition: all 0.3s ease;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
         }
 
+        /* Botão Pink (40% Pink) */
         .btn-pink {
             background-color: var(--pink);
             color: var(--branco);
-            border: 2px solid var(--pink);
+            border: 3px solid var(--pink);
         }
 
         .btn-pink:hover {
@@ -125,30 +125,34 @@
             color: var(--pink);
         }
 
-        .btn-outline {
-            background-color: transparent;
-            color: var(--branco);
-            border: 2px solid var(--branco);
-        }
-
-        .btn-outline:hover {
+        /* Botão Branco (20% Branco) */
+        .btn-branco {
             background-color: var(--branco);
             color: var(--ciano);
+            border: 3px solid var(--branco);
         }
 
-        /* Seção de Projetos */
+        .btn-branco:hover {
+            background-color: transparent;
+            color: var(--branco);
+        }
+
+        /* SEÇÃO PROJETOS (40% Pink) */
         .projetos {
-            padding: 80px 5%;
-            background-color: var(--branco);
+            padding: 100px 5%;
+            background-color: var(--pink);
+            border-bottom-left-radius: 60px;
+            border-bottom-right-radius: 60px;
         }
 
         .titulo-secao {
             text-align: center;
-            font-size: 36px;
+            font-size: 48px;
             font-weight: 900;
             text-transform: uppercase;
-            margin-bottom: 50px;
-            color: var(--ciano);
+            margin-bottom: 60px;
+            color: var(--branco);
+            -webkit-text-stroke: 1px var(--branco);
         }
 
         .grid-projetos {
@@ -157,79 +161,89 @@
             gap: 30px;
         }
 
+        /* Cartões de Projeto (20% Branco) */
         .card {
             background: var(--branco);
-            border: 3px solid var(--texto-claro);
-            border-radius: 30px;
-            padding: 30px;
-            transition: transform 0.3s, border-color 0.3s;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.03);
+            border-radius: 40px;
+            padding: 40px;
+            transition: transform 0.3s;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
         }
 
         .card:hover {
-            transform: translateY(-10px);
-            border-color: var(--pink);
+            transform: translateY(-10px) scale(1.02);
         }
 
         .card .icone {
-            width: 60px;
-            height: 60px;
+            width: 70px;
+            height: 70px;
             background-color: var(--ciano);
-            border-radius: 20px;
+            border-radius: 25px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 24px;
-            margin-bottom: 20px;
+            font-size: 30px;
+            margin-bottom: 25px;
+            color: var(--branco);
         }
 
         .card h3 {
-            font-size: 22px;
-            margin-bottom: 10px;
-            color: var(--texto-escuro);
+            font-size: 26px;
+            margin-bottom: 15px;
+            color: var(--pink);
+            font-weight: 900;
         }
 
-        /* Seção de Contato */
+        .card p {
+            color: var(--texto-escuro);
+            font-weight: 400;
+        }
+
+        /* SEÇÃO CONTATO (40% Ciano) */
         .contato {
-            background-color: var(--texto-escuro);
+            background-color: var(--ciano);
             color: var(--branco);
-            padding: 80px 5%;
+            padding: 100px 5%;
             text-align: center;
-            border-top-left-radius: 50px;
-            border-top-right-radius: 50px;
-            margin-top: 50px;
+            border-bottom-left-radius: 60px;
+            border-bottom-right-radius: 60px;
         }
 
         .contato h2 {
-            font-size: 36px;
+            font-size: 48px;
+            font-weight: 900;
             margin-bottom: 20px;
-            color: var(--ciano);
+            text-transform: uppercase;
         }
 
         .contato p {
-            margin-bottom: 30px;
-            font-size: 18px;
+            margin-bottom: 40px;
+            font-size: 20px;
+            font-weight: 700;
         }
 
+        /* RODAPÉ (20% Branco) */
         footer {
-            background-color: var(--texto-escuro);
-            color: #888;
+            background-color: var(--branco);
+            color: var(--ciano);
             text-align: center;
-            padding: 20px;
-            font-size: 14px;
+            padding: 30px;
+            font-size: 16px;
+            font-weight: 700;
         }
 
         /* Responsividade para Celulares */
         @media (max-width: 768px) {
-            .hero h1 { font-size: 40px; }
-            .hero { padding: 60px 5%; }
+            .hero h1 { font-size: 45px; }
+            .hero, .projetos, .contato { padding: 80px 5%; }
             header { flex-direction: column; gap: 15px; }
+            nav a { margin: 0 10px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Menu do Topo -->
+    <!-- Menu do Topo (Fundo Branco) -->
     <header>
         <div class="logo">Gabriel<span>.</span></div>
         <nav>
@@ -239,52 +253,55 @@
         </nav>
     </header>
 
-    <!-- Capa do Site -->
+    <!-- Capa do Site (Fundo Ciano - 40%) -->
     <section class="hero" id="inicio">
         <h1>Olá, eu sou <br> <span class="destaque">Gabriel</span></h1>
-        <p>Bem-vindo ao meu portfólio. Transformo ideias em designs incríveis, jogando com a criatividade e a comunicação visual.</p>
+        <p>Criatividade, design e comunicação visual. Transformo ideias em experiências digitais marcantes.</p>
         <div class="btn-group">
+            <!-- Botão Pink -->
             <a href="#projetos" class="btn btn-pink">Start Project</a>
-            <a href="#projetos" class="btn btn-outline">Portfólio</a>
+            <!-- Botão Branco -->
+            <a href="#projetos" class="btn btn-branco">Portfólio</a>
         </div>
     </section>
 
-    <!-- Seus Trabalhos -->
+    <!-- Seus Trabalhos (Fundo Pink - 40%) -->
     <section class="projetos" id="projetos">
         <h2 class="titulo-secao">Meus Projetos</h2>
         <div class="grid-projetos">
             
-            <!-- Card 1 -->
+            <!-- Card 1 (Fundo Branco) -->
             <div class="card">
                 <div class="icone">🚀</div>
                 <h3>Projeto Alpha</h3>
-                <p>Design de interface moderna e interativa para uma startup de tecnologia.</p>
+                <p>Design de interface moderna e interativa para uma startup de tecnologia focada em resultados.</p>
             </div>
 
-            <!-- Card 2 -->
+            <!-- Card 2 (Fundo Branco) -->
             <div class="card">
                 <div class="icone">💡</div>
                 <h3>Criatividade Buzz</h3>
-                <p>Desenvolvimento de identidade visual marcante focada no público jovem.</p>
+                <p>Desenvolvimento de identidade visual marcante e ousada focada no engajamento do público jovem.</p>
             </div>
 
-            <!-- Card 3 -->
+            <!-- Card 3 (Fundo Branco) -->
             <div class="card">
                 <div class="icone">🎨</div>
                 <h3>Web Design 3D</h3>
-                <p>Exploração de elementos tridimensionais e cores vibrantes para web.</p>
+                <p>Exploração de elementos tridimensionais, texturas e cores vibrantes para páginas web.</p>
             </div>
 
         </div>
     </section>
 
-    <!-- Rodapé / Contato -->
+    <!-- Rodapé / Contato (Fundo Ciano - 40%) -->
     <section class="contato" id="contato">
         <h2>Vamos trabalhar juntos?</h2>
         <p>Entre em contato comigo pelas redes sociais ou e-mail.</p>
         <a href="mailto:seuemail@exemplo.com" class="btn btn-pink">Enviar E-mail</a>
     </section>
 
+    <!-- Rodapé Final (Fundo Branco) -->
     <footer>
         <p>&copy; 2024 Gabriel. Todos os direitos reservados.</p>
     </footer>
