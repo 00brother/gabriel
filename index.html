@@ -4,9 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gabriel | Front-end & Web</title>
+    <!-- Fontes: Montserrat para o site e Bebas Neue para a abertura -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    
     <style>
         /* Cores do portfólio */
         :root {
@@ -30,14 +32,14 @@
             overflow-x: hidden;
         }
 
-        /* ---- TELA DE ABERTURA (SPLASH SCREEN) ---- */
+        /* ---- TELA DE ABERTURA (SPLASH SCREEN PREMIUM) ---- */
         #splash-screen {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100vh;
-            /* DIVISÃO DIAGONAL: Pink 50% e Ciano 50% */
+            /* Divisão diagonal perfeita */
             background: linear-gradient(135deg, var(--pink) 50%, var(--ciano) 50%);
             display: flex;
             flex-direction: column;
@@ -48,63 +50,118 @@
             overflow: hidden;
         }
 
+        /* Efeito de grade tecnológica no fundo */
+        #splash-screen::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Brilho central giratório */
+        #splash-screen::after {
+            content: '';
+            position: absolute;
+            width: 150vw;
+            height: 150vw;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 60%);
+            animation: girarBrilho 10s linear infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
         #splash-screen.hidden {
             opacity: 0;
             visibility: hidden;
         }
 
-        /* TÍTULO DA ABERTURA CORRENDO */
+        /* TÍTULO COM NOVA FONTE (BEBAS NEUE) */
         .splash-text {
-            font-size: clamp(80px, 18vw, 200px);
-            font-weight: 900;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(100px, 22vw, 280px);
+            font-weight: 400; /* Bebas Neue já é naturalmente grossa */
             color: var(--branco);
             text-transform: uppercase;
-            letter-spacing: 5px;
-            text-align: center;
+            letter-spacing: 10px;
             line-height: 1;
-            /* Sombra escura para dar contraste no Pink e no Ciano */
-            text-shadow: 6px 6px 0 var(--escuro);
+            text-align: center;
+            position: relative;
+            z-index: 2;
             
-            /* Animação de correr */
+            /* Efeito de Neônio e Profundidade */
+            -webkit-text-stroke: 3px var(--escuro);
+            text-shadow: 
+                8px 8px 0 var(--escuro),
+                0 0 20px rgba(255, 255, 255, 0.8);
+            
+            /* Animação de Correr mais suave */
             opacity: 0;
-            transform: translateX(-150vw);
-            animation: correr 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            transform: translateX(-100vw);
+            animation: correr 1.5s cubic-bezier(0.19, 1, 0.22, 1) forwards;
         }
 
         .splash-loader {
             font-size: 90px;
             margin-top: 20px;
-            /* O panda só aparece depois que o nome chega */
+            position: relative;
+            z-index: 2;
+            filter: drop-shadow(0 10px 10px rgba(0,0,0,0.3));
             opacity: 0;
-            animation: aparecerLoader 0.5s ease 1.2s forwards, bounceLoader 0.6s infinite alternate 1.7s;
+            animation: aparecerLoader 0.5s ease 1.5s forwards, bounceLoader 0.6s infinite alternate 2.0s;
         }
 
-        /* Animação do nome correndo */
+        /* Barra de carregamento elegante */
+        .splash-bar-container {
+            width: 250px;
+            height: 8px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            margin-top: 40px;
+            overflow: hidden;
+            position: relative;
+            z-index: 2;
+            opacity: 0;
+            animation: aparecerLoader 0.5s ease 1s forwards;
+        }
+
+        .splash-bar {
+            width: 0%;
+            height: 100%;
+            background: var(--branco);
+            border-radius: 10px;
+            box-shadow: 0 0 10px var(--branco);
+            animation: carregarBarra 2.5s ease-in-out forwards;
+        }
+
+        /* ---- ANIMAÇÕES DA ABERTURA ---- */
         @keyframes correr {
-            0% {
-                transform: translateX(-150vw) skewX(-30deg) scaleX(1.5);
-                opacity: 0;
-            }
-            60% {
-                transform: translateX(5vw) skewX(10deg) scaleX(1);
-                opacity: 1;
-            }
-            80% {
-                transform: translateX(-2vw) skewX(-5deg);
-            }
-            100% {
-                transform: translateX(0) skewX(0);
-                opacity: 1;
-            }
+            0% { transform: translateX(-100vw) skewX(-20deg) scaleX(1.3); opacity: 0; }
+            60% { transform: translateX(5vw) skewX(5deg) scaleX(1); opacity: 1; }
+            80% { transform: translateX(-2vw) skewX(-2deg); }
+            100% { transform: translateX(0) skewX(0); opacity: 1; }
         }
 
-        @keyframes aparecerLoader {
-            to { opacity: 1; }
-        }
-
+        @keyframes aparecerLoader { to { opacity: 1; } }
+        
         @keyframes bounceLoader {
-            0% { transform: translateY(0); }
-            100% { transform: translateY(-40px); }
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(-30px) scale(1.05); }
+        }
+
+        @keyframes carregarBarra {
+            0% { width: 0%; }
+            50% { width: 70%; }
+            100% { width: 100%; }
+        }
+
+        @keyframes girarBrilho {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
 
         /* ---- ANIMAÇÕES GERAIS DO SITE ---- */
@@ -130,20 +187,10 @@
             100% { transform: translateX(-50%); }
         }
 
-        /* ---- ANIMAÇÃO DAS LETRAS DO TÍTULO PRINCIPAL ---- */
         @keyframes cairLetra {
-            0% { 
-                opacity: 0; 
-                transform: translateY(-100px) rotate(-30deg) scale(0.5); 
-            }
-            70% { 
-                opacity: 1; 
-                transform: translateY(20px) rotate(5deg) scale(1.1); 
-            }
-            100% { 
-                opacity: 1; 
-                transform: translateY(0) rotate(0deg) scale(1); 
-            }
+            0% { opacity: 0; transform: translateY(-100px) rotate(-30deg) scale(0.5); }
+            70% { opacity: 1; transform: translateY(20px) rotate(5deg) scale(1.1); }
+            100% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
         }
 
         /* MENU */
@@ -196,7 +243,6 @@
             border-bottom: 10px solid var(--pink);
         }
 
-        /* Formas e Bichinhos Flutuantes */
         .floating-element {
             position: absolute;
             z-index: 0;
@@ -216,27 +262,15 @@
             animation-delay: 2s;
         }
         
-        /* Bichinhos no fundo */
-        .animal-bg {
-            font-size: 60px;
-            opacity: 0.9;
-            z-index: 2;
-        }
-        .animal-bg .emoji {
-            display: inline-block;
-            animation: wobble 2s ease-in-out infinite;
-        }
+        .animal-bg { font-size: 60px; opacity: 0.9; z-index: 2; }
+        .animal-bg .emoji { display: inline-block; animation: wobble 2s ease-in-out infinite; }
         .an-1 { top: 15%; left: 10%; animation-delay: 0.5s; }
         .an-2 { top: 20%; right: 15%; animation-delay: 1.5s; font-size: 80px;}
         .an-3 { bottom: 15%; left: 20%; animation-delay: 3s; }
         .an-4 { bottom: 10%; right: 10%; animation-delay: 2.5s; font-size: 70px;}
 
-        .hero-content {
-            position: relative;
-            z-index: 10;
-        }
+        .hero-content { position: relative; z-index: 10; }
 
-        /* TÍTULO ANIMADO LETRA POR LETRA */
         .hero h1 {
             font-size: clamp(60px, 12vw, 130px);
             font-weight: 900;
@@ -257,8 +291,7 @@
             animation: cairLetra 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
         }
 
-        /* Delay individual para cada letra (G-A-B-R-I-E-L) */
-        /* Aumentei o delay para 3s para dar tempo da animação de correr terminar */
+        /* Delay sincronizado com o fim da tela de abertura (3.5s) */
         .hero h1 .letter:nth-child(1) { animation-delay: 3.0s; }
         .hero h1 .letter:nth-child(2) { animation-delay: 3.1s; }
         .hero h1 .letter:nth-child(3) { animation-delay: 3.2s; }
@@ -348,9 +381,7 @@
             animation: rolarTexto 18s linear infinite;
         }
 
-        .marquee-container:hover .marquee-content {
-            animation-play-state: paused;
-        }
+        .marquee-container:hover .marquee-content { animation-play-state: paused; }
 
         .marquee-content span {
             font-size: 24px;
@@ -388,7 +419,6 @@
             margin: 0 auto;
         }
 
-        /* Cartões */
         .card {
             background: var(--branco);
             border-radius: 40px;
@@ -436,11 +466,7 @@
             letter-spacing: -1px;
         }
 
-        .card p {
-            color: #444;
-            font-weight: 600;
-            font-size: 16px;
-        }
+        .card p { color: #444; font-weight: 600; font-size: 16px; }
 
         /* SEÇÃO CONTATO (Ciano) */
         .contato {
@@ -463,18 +489,35 @@
             z-index: 2;
         }
 
-        .contato p {
-            margin-bottom: 50px;
-            font-size: 22px;
+        .contato .subtitulo {
+            margin-bottom: 30px;
+            font-size: 20px;
             font-weight: 700;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-info {
             background: rgba(0,0,0,0.15);
             display: inline-block;
-            padding: 10px 30px;
-            border-radius: 50px;
+            padding: 25px 40px;
+            border-radius: 30px;
+            margin-bottom: 40px;
             position: relative;
             z-index: 2;
             backdrop-filter: blur(5px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
         }
+
+        .contact-info p {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--branco);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        
+        .contact-info p:last-child { margin-bottom: 0; }
 
         .btn-contato {
             animation: pulsar 2s infinite;
@@ -503,15 +546,22 @@
             .hero h1 { font-size: 60px; }
             .card { padding: 30px; }
             .animal-bg { font-size: 40px; opacity: 0.5; }
+            .btn-group { flex-direction: column; width: 100%; align-items: center; }
+            .btn { width: 100%; text-align: center; }
+            .contact-info { padding: 20px; width: 90%; }
+            .contact-info p { font-size: 14px; word-break: break-all; }
         }
     </style>
 </head>
 <body>
 
-    <!-- TELA DE ABERTURA (SPLASH SCREEN DIAGONAL) -->
+    <!-- TELA DE ABERTURA -->
     <div id="splash-screen">
         <div class="splash-text">Gabriel</div>
         <div class="splash-loader">🐼</div>
+        <div class="splash-bar-container">
+            <div class="splash-bar"></div>
+        </div>
     </div>
 
     <!-- Menu do Topo -->
@@ -534,7 +584,6 @@
         <div class="floating-element animal-bg an-4"><span class="emoji">🚀</span></div>
         
         <div class="hero-content">
-            <!-- Título Animado Letra por Letra -->
             <h1>
                 <span class="letter">G</span>
                 <span class="letter">A</span>
@@ -624,11 +673,20 @@
         <div class="floating-element animal-bg" style="right: 10%; top: 20%; font-size: 70px; animation-delay: 2s;"><span class="emoji">🐸</span></div>
 
         <h2>Vamos Construir Juntos?</h2>
-        <br>
-        <p>Me chame para ajudarmos no seu projeto e aumentar seu alcance!</p>
+        <p class="subtitulo">Me chame para ajudarmos no seu projeto e aumentar seu alcance!</p>
+        
+        <div class="contact-info">
+            <p>📧 gabriel.fracheta.souza@escola.pr.gov.br</p>
+            <p>📱 (43) 99672-7780</p>
+        </div>
+        
         <br><br>
-        <!-- Lembre-se de trocar o e-mail abaixo para o seu -->
-        <a href="mailto:seuemail@exemplo.com" class="btn btn-pink btn-contato">Enviar E-mail 🚀</a>
+        
+        <div class="btn-group" style="opacity: 1; animation: none; margin-top: 10px;">
+            <a href="mailto:gabriel.fracheta.souza@escola.pr.gov.br" class="btn btn-pink btn-contato">Enviar E-mail 📧</a>
+            
+            <a href="https://wa.me/5543996727780?text=Ol%C3%A1%20Gabriel!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20falar%20sobre%20um%20projeto." target="_blank" class="btn btn-branco">Chamar no Zap 📱</a>
+        </div>
     </section>
 
     <!-- Rodapé -->
@@ -639,7 +697,7 @@
     <!-- SCRIPT PARA ESCONDER A TELA DE ABERTURA -->
     <script>
         window.addEventListener('load', () => {
-            // Aumentei o tempo para 3.5 segundos para dar tempo do nome "correr" e do panda pular
+            // Tempo aumentado para 3.5s para dar tempo de ver a animação da barra e do panda
             setTimeout(() => {
                 const splash = document.getElementById('splash-screen');
                 splash.classList.add('hidden');
