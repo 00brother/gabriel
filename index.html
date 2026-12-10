@@ -5,16 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gabriel | Front-end & Web</title>
 
-    <!-- Favicon (o desenho do G na aba) -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2302d9fa'/><text x='50' y='54' font-size='68' font-weight='900' text-anchor='middle' dominant-baseline='middle' fill='%23ff0885' font-family='Arial,sans-serif'>G</text></svg>">
 
-    <!-- Montserrat (site) + Anton (tela de abertura) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
     
     <style>
-        /* Cores do portfólio */
         :root {
             --ciano: #02d9fa;
             --pink: #ff0885;
@@ -34,17 +31,16 @@
             background-color: var(--branco);
             color: var(--escuro);
             overflow-x: hidden;
-            /* Espaço para a barra mobile não cobrir o conteúdo no final */
             padding-bottom: 70px; 
         }
 
         /* ============================================
-           NOVA TELA DE ABERTURA (SPLASH SCREEN)
+           TELA DE ABERTURA — CORES DO SITE
            ============================================ */
         #splash-screen {
             position: fixed;
             inset: 0;
-            background: #0a0a0a;
+            background: linear-gradient(135deg, var(--pink) 50%, var(--ciano) 50%);
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -59,46 +55,38 @@
             visibility: hidden;
         }
 
-        /* Blobs de luz animados */
-        .splash-blob {
+        /* Shine diagonal que atravessa a tela */
+        #splash-screen::before {
+            content: '';
             position: absolute;
-            border-radius: 50%;
-            filter: blur(90px);
-            z-index: 0;
-            will-change: transform;
+            inset: 0;
+            background: linear-gradient(
+                135deg,
+                transparent 30%,
+                rgba(255, 255, 255, 0.22) 50%,
+                transparent 70%
+            );
+            background-size: 250% 250%;
+            animation: sweep 4s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
         }
 
-        .splash-blob-1 {
-            width: 55vw;
-            height: 55vw;
-            max-width: 600px;
-            max-height: 600px;
-            background: var(--pink);
-            top: -15%;
-            left: -10%;
-            opacity: 0.55;
-            animation: blobMove1 7s ease-in-out infinite alternate;
+        @keyframes sweep {
+            0%   { background-position: 100% 100%; }
+            100% { background-position: 0% 0%; }
         }
 
-        .splash-blob-2 {
-            width: 50vw;
-            height: 50vw;
-            max-width: 550px;
-            max-height: 550px;
-            background: var(--ciano);
-            bottom: -15%;
-            right: -10%;
-            opacity: 0.5;
-            animation: blobMove2 6s ease-in-out infinite alternate;
-        }
-
-        @keyframes blobMove1 {
-            0%   { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(15%, 10%) scale(1.25); }
-        }
-        @keyframes blobMove2 {
-            0%   { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(-15%, -10%) scale(1.2); }
+        /* Textura de ruído bem sutil */
+        #splash-screen::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+            opacity: 0.06;
+            z-index: 1;
+            pointer-events: none;
+            mix-blend-mode: overlay;
         }
 
         /* Grade sutil */
@@ -106,30 +94,55 @@
             position: absolute;
             inset: 0;
             background-image: 
-                linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
-            background-size: 55px 55px;
+                linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
             z-index: 1;
             pointer-events: none;
-            -webkit-mask-image: radial-gradient(circle at center, black 20%, transparent 75%);
-            mask-image: radial-gradient(circle at center, black 20%, transparent 75%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 25%, transparent 75%);
+            mask-image: radial-gradient(ellipse at center, black 25%, transparent 75%);
         }
 
-        /* Texto GABRIEL — revelação letra por letra */
-        .splash-text {
-            font-family: 'Anton', 'Montserrat', sans-serif;
-            font-size: clamp(70px, 18vw, 220px);
-            color: var(--branco);
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            line-height: 1;
+        /* Conteúdo central */
+        .splash-content {
             position: relative;
             z-index: 2;
             display: flex;
-            perspective: 800px;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        /* GABRIEL — Bricolage Grotesque com contorno escuro (estilo hero) */
+        .splash-text {
+            font-family: 'Bricolage Grotesque', 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: clamp(80px, 20vw, 240px);
+            letter-spacing: -0.035em;
+            line-height: 0.85;
+            color: var(--branco);
+            text-transform: uppercase;
+            display: flex;
+            perspective: 900px;
+            -webkit-text-stroke: 2px var(--escuro);
             filter: 
-                drop-shadow(0 0 25px rgba(2, 217, 250, 0.6))
-                drop-shadow(0 0 50px rgba(255, 8, 133, 0.4));
+                drop-shadow(4px 4px 0 var(--escuro))
+                drop-shadow(0 0 30px rgba(255, 255, 255, 0.35));
+            animation: glowPulse 3s ease-in-out infinite 1.8s;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% {
+                filter: 
+                    drop-shadow(4px 4px 0 var(--escuro))
+                    drop-shadow(0 0 25px rgba(255, 255, 255, 0.3));
+            }
+            50% {
+                filter: 
+                    drop-shadow(4px 4px 0 var(--escuro))
+                    drop-shadow(0 0 50px rgba(255, 255, 255, 0.65));
+            }
         }
 
         .splash-text span {
@@ -137,48 +150,113 @@
             opacity: 0;
             transform: translateY(120%) rotateX(-90deg);
             transform-origin: center bottom;
-            animation: letterReveal 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            animation: letterRise 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
             will-change: transform, opacity;
         }
 
-        .splash-text span:nth-child(1) { animation-delay: 0.20s; }
-        .splash-text span:nth-child(2) { animation-delay: 0.30s; }
-        .splash-text span:nth-child(3) { animation-delay: 0.40s; }
-        .splash-text span:nth-child(4) { animation-delay: 0.50s; }
-        .splash-text span:nth-child(5) { animation-delay: 0.60s; }
-        .splash-text span:nth-child(6) { animation-delay: 0.70s; }
-        .splash-text span:nth-child(7) { animation-delay: 0.80s; }
+        .splash-text span:nth-child(1) { animation-delay: 0.15s; }
+        .splash-text span:nth-child(2) { animation-delay: 0.23s; }
+        .splash-text span:nth-child(3) { animation-delay: 0.31s; }
+        .splash-text span:nth-child(4) { animation-delay: 0.39s; }
+        .splash-text span:nth-child(5) { animation-delay: 0.47s; }
+        .splash-text span:nth-child(6) { animation-delay: 0.55s; }
+        .splash-text span:nth-child(7) { animation-delay: 0.63s; }
 
-        @keyframes letterReveal {
+        @keyframes letterRise {
             to {
                 opacity: 1;
                 transform: translateY(0) rotateX(0);
             }
         }
 
-        /* Barra de carregamento em gradiente */
-        .splash-bar-container {
+        /* Tagline em pill escuro translúcido */
+        .splash-tagline {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-top: 30px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: clamp(10px, 2.2vw, 13px);
+            letter-spacing: 0.42em;
+            text-transform: uppercase;
+            color: var(--branco);
+            background: rgba(0, 0, 0, 0.4);
+            padding: 12px 24px;
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1.5px solid rgba(255, 255, 255, 0.28);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            opacity: 0;
+            animation: fadeIn 0.8s ease 1s forwards;
+        }
+
+        .splash-tagline .word-front,
+        .splash-tagline .word-web {
+            color: var(--branco);
+        }
+
+        .splash-tagline .sep {
+            color: var(--ciano);
+            font-size: 1.3em;
+            text-shadow: 0 0 10px rgba(2, 217, 250, 0.9);
+            animation: sepPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes sepPulse {
+            0%, 100% { opacity: 0.7; transform: scale(1); }
+            50%      { opacity: 1;   transform: scale(1.4); }
+        }
+
+        /* Loader branco */
+        .splash-loader {
             position: absolute;
-            bottom: 60px;
+            bottom: 55px;
             left: 50%;
             transform: translateX(-50%);
-            width: clamp(180px, 50vw, 280px);
-            height: 3px;
-            background: rgba(255, 255, 255, 0.12);
-            border-radius: 10px;
-            overflow: hidden;
+            width: clamp(180px, 45vw, 260px);
             z-index: 3;
             opacity: 0;
-            animation: fadeIn 0.4s ease 1.2s forwards;
+            animation: fadeIn 0.5s ease 1.2s forwards;
+        }
+
+        .splash-bar-container {
+            width: 100%;
+            height: 3px;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.25);
         }
 
         .splash-bar {
             height: 100%;
             width: 0%;
-            background: linear-gradient(90deg, var(--ciano), var(--pink));
+            background: var(--branco);
+            box-shadow: 0 0 14px var(--branco);
             border-radius: 10px;
-            box-shadow: 0 0 12px rgba(2, 217, 250, 0.9);
             animation: loadBar 2s ease-in-out 1.2s forwards;
+        }
+
+        .splash-percentage {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 14px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.25em;
+            color: rgba(255, 255, 255, 0.9);
+            text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.6);
+            text-transform: uppercase;
+        }
+
+        #splash-pct {
+            color: var(--branco);
+            text-shadow: 1px 1px 0 var(--escuro);
+            font-variant-numeric: tabular-nums;
+            font-weight: 900;
         }
 
         @keyframes fadeIn { to { opacity: 1; } }
@@ -228,43 +306,33 @@
             text-shadow: 0 0 10px rgba(255, 8, 133, 0.5);
         }
 
-        /* ---- BARRA DE SERVIÇO INFERIOR (MOBILE) ---- */
-        .mobile-nav {
-            display: none;
-        }
+        .mobile-nav { display: none; }
 
-        /* ---- ANIMAÇÕES GERAIS DO SITE ---- */
         @keyframes flutuar {
             0% { transform: translateY(0px) rotate(0deg); }
             50% { transform: translateY(-25px) rotate(10deg); }
             100% { transform: translateY(0px) rotate(0deg); }
         }
-
         @keyframes wobble {
             0%, 100% { transform: rotate(-10deg); }
             50% { transform: rotate(10deg); }
         }
-
         @keyframes pulsar {
             0% { box-shadow: 0 0 0 0 rgba(255, 8, 133, 0.7); }
             70% { box-shadow: 0 0 0 20px rgba(255, 8, 133, 0); }
             100% { box-shadow: 0 0 0 0 rgba(255, 8, 133, 0); }
         }
-
         @keyframes rolarTexto {
             0% { transform: translateX(0); }
             100% { transform: translateX(-50%); }
         }
-
         @keyframes cairLetra {
             0% { opacity: 0; transform: translateY(-100px) rotate(-30deg) scale(0.5); }
             70% { opacity: 1; transform: translateY(20px) rotate(5deg) scale(1.1); }
             100% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
         }
-
         @keyframes aparecer { to { opacity: 1; } }
 
-        /* SEÇÃO HERO (Ciano) */
         .hero {
             background-color: var(--ciano);
             padding: 150px 5% 120px 5%;
@@ -373,7 +441,6 @@
             color: var(--branco);
             box-shadow: 0 10px 25px rgba(255, 8, 133, 0.6);
         }
-
         .btn-pink:hover {
             transform: translateY(-5px) scale(1.05);
             box-shadow: 0 15px 35px rgba(255, 8, 133, 0.9);
@@ -384,7 +451,6 @@
             color: var(--ciano);
             box-shadow: 0 10px 25px rgba(255, 255, 255, 0.5);
         }
-
         .btn-branco:hover {
             transform: translateY(-5px) scale(1.05);
             background-color: var(--ciano);
@@ -392,7 +458,6 @@
             border: 2px solid var(--branco);
         }
 
-        /* LETREIRO ROLANTE */
         .marquee-container {
             background-color: var(--escuro);
             color: var(--branco);
@@ -403,14 +468,11 @@
             border-bottom: 5px solid var(--ciano);
             cursor: grab;
         }
-
         .marquee-content {
             display: flex;
             animation: rolarTexto 18s linear infinite;
         }
-
         .marquee-container:hover .marquee-content { animation-play-state: paused; }
-
         .marquee-content span {
             font-size: 24px;
             font-weight: 900;
@@ -418,16 +480,13 @@
             margin: 0 20px;
             color: var(--ciano);
         }
-        
         .marquee-content span:nth-child(even) { color: var(--pink); }
 
-        /* SEÇÃO SERVIÇOS (Pink) */
         .servicos {
             padding: 120px 5%;
             background-color: var(--pink);
             position: relative;
         }
-
         .titulo-secao {
             text-align: center;
             font-size: clamp(40px, 6vw, 70px);
@@ -438,7 +497,6 @@
             letter-spacing: -2px;
             text-shadow: 3px 3px 0px var(--ciano);
         }
-
         .grid-servicos {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -446,7 +504,6 @@
             max-width: 1200px;
             margin: 0 auto;
         }
-
         .card {
             background: var(--branco);
             border-radius: 40px;
@@ -458,13 +515,11 @@
             text-align: center;
             cursor: pointer;
         }
-
         .card:hover {
             transform: translateY(-15px) scale(1.03) rotate(1deg);
             box-shadow: 0 40px 60px rgba(2, 217, 250, 0.6);
             border-bottom: 8px solid var(--escuro);
         }
-
         .card .icone {
             width: 100px;
             height: 100px;
@@ -478,13 +533,11 @@
             box-shadow: 0 10px 20px rgba(2, 217, 250, 0.5);
             transition: 0.4s;
         }
-
         .card:hover .icone {
             background-color: var(--pink);
             transform: rotate(360deg) scale(1.1); 
             box-shadow: 0 10px 20px rgba(255, 8, 133, 0.5);
         }
-
         .card h3 {
             font-size: 26px;
             margin-bottom: 15px;
@@ -493,10 +546,8 @@
             text-transform: uppercase;
             letter-spacing: -1px;
         }
-
         .card p { color: #444; font-weight: 600; font-size: 16px; }
 
-        /* SEÇÃO CONTATO (Ciano) */
         .contato {
             background-color: var(--ciano);
             color: var(--branco);
@@ -505,7 +556,6 @@
             position: relative;
             overflow: hidden;
         }
-
         .contato h2 {
             font-size: clamp(40px, 6vw, 70px);
             font-weight: 900;
@@ -516,7 +566,6 @@
             position: relative;
             z-index: 2;
         }
-
         .contato .subtitulo {
             margin-bottom: 30px;
             font-size: 20px;
@@ -524,7 +573,6 @@
             position: relative;
             z-index: 2;
         }
-
         .contact-info {
             background: rgba(0,0,0,0.15);
             display: inline-block;
@@ -536,7 +584,6 @@
             backdrop-filter: blur(5px);
             border: 2px solid rgba(255, 255, 255, 0.3);
         }
-
         .contact-info p {
             font-size: 18px;
             font-weight: 800;
@@ -544,9 +591,7 @@
             margin-bottom: 10px;
             letter-spacing: 1px;
         }
-        
         .contact-info p:last-child { margin-bottom: 0; }
-
         .btn-contato {
             animation: pulsar 2s infinite;
             display: inline-block;
@@ -554,7 +599,6 @@
             z-index: 2;
         }
 
-        /* RODAPÉ */
         footer {
             background-color: var(--branco);
             color: var(--ciano);
@@ -566,16 +610,12 @@
             border-top: 5px solid var(--pink);
         }
 
-        /* ---- RESPONSIVIDADE (CELULAR) ---- */
         @media (max-width: 768px) {
             header {
                 justify-content: center; 
                 padding: 15px 5%;
             }
-            
-            header nav {
-                display: none; 
-            }
+            header nav { display: none; }
 
             .mobile-nav {
                 display: flex;
@@ -590,7 +630,6 @@
                 box-shadow: 0 -5px 20px rgba(0,0,0,0.3);
                 justify-content: space-around;
             }
-
             .mobile-nav a {
                 text-decoration: none;
                 color: var(--branco);
@@ -602,12 +641,9 @@
                 gap: 5px;
                 transition: 0.3s;
             }
-
-            .mobile-nav a .icon {
-                font-size: 24px;
-            }
-
-            .mobile-nav a:hover, .mobile-nav a:active {
+            .mobile-nav a .icon { font-size: 24px; }
+            .mobile-nav a:hover,
+            .mobile-nav a:active {
                 color: var(--pink);
                 transform: translateY(-3px);
             }
@@ -623,22 +659,38 @@
             .contact-info { padding: 20px; width: 90%; }
             .contact-info p { font-size: 14px; word-break: break-all; }
             
+            .splash-tagline { letter-spacing: 0.3em; gap: 10px; padding: 10px 20px; }
+            .splash-loader { bottom: 40px; }
+            
             footer { padding-bottom: 90px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- NOVA TELA DE ABERTURA -->
+    <!-- TELA DE ABERTURA (cores do site) -->
     <div id="splash-screen" aria-hidden="true">
-        <div class="splash-blob splash-blob-1"></div>
-        <div class="splash-blob splash-blob-2"></div>
         <div class="splash-grid"></div>
-        <div class="splash-text">
-            <span>G</span><span>A</span><span>B</span><span>R</span><span>I</span><span>E</span><span>L</span>
+
+        <div class="splash-content">
+            <div class="splash-text">
+                <span>G</span><span>A</span><span>B</span><span>R</span><span>I</span><span>E</span><span>L</span>
+            </div>
+            <div class="splash-tagline">
+                <span class="word-front">Front-end</span>
+                <span class="sep">✦</span>
+                <span class="word-web">Web</span>
+            </div>
         </div>
-        <div class="splash-bar-container">
-            <div class="splash-bar"></div>
+
+        <div class="splash-loader">
+            <div class="splash-bar-container">
+                <div class="splash-bar"></div>
+            </div>
+            <div class="splash-percentage">
+                <span>Carregando</span>
+                <span id="splash-pct">00%</span>
+            </div>
         </div>
     </div>
 
@@ -652,7 +704,7 @@
         </nav>
     </header>
 
-    <!-- MENU INFERIOR (Só aparece no celular) -->
+    <!-- MENU INFERIOR (Mobile) -->
     <nav class="mobile-nav">
         <a href="#inicio">
             <span class="icon">🏠</span>
@@ -668,7 +720,7 @@
         </a>
     </nav>
 
-    <!-- Capa do Site (Ciano) -->
+    <!-- HERO -->
     <section class="hero" id="inicio">
         <div class="floating-element shape shape-1"></div>
         <div class="floating-element shape shape-2"></div>
@@ -716,7 +768,7 @@
         </div>
     </div>
 
-    <!-- Seção de Serviços (Pink) -->
+    <!-- SERVIÇOS -->
     <section class="servicos" id="servicos">
         <h2 class="titulo-secao">O Que Eu Faço</h2>
         <div class="grid-servicos">
@@ -760,7 +812,7 @@
         </div>
     </section>
 
-    <!-- Contato (Ciano) -->
+    <!-- CONTATO -->
     <section class="contato" id="contato">
         <div class="floating-element shape shape-1" style="left: auto; right: -100px; top: -100px; animation-delay: 1s;"></div>
         <div class="floating-element animal-bg" style="left: 5%; bottom: 10%; font-size: 80px; animation-delay: 0s;"><span class="emoji">🐱</span></div>
@@ -778,7 +830,6 @@
         
         <div class="btn-group" style="opacity: 1; animation: none; margin-top: 10px;">
             <a href="mailto:gabriel.fracheta.souza@escola.pr.gov.br" class="btn btn-pink btn-contato">Enviar E-mail 📧</a>
-            
             <a href="https://wa.me/5543996727780?text=Ol%C3%A1%20Gabriel!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20falar%20sobre%20um%20projeto." target="_blank" class="btn btn-branco">Chamar no Zap 📱</a>
         </div>
     </section>
@@ -788,17 +839,33 @@
         <p>&copy; 2026 Gabriel. Todos os direitos reservados.</p>
     </footer>
 
-    <!-- SCRIPT PARA ESCONDER A TELA DE ABERTURA -->
+    <!-- SCRIPT DA TELA DE ABERTURA -->
     <script>
         window.addEventListener('load', () => {
+            const splash = document.getElementById('splash-screen');
+            const pctEl = document.getElementById('splash-pct');
+
+            const startTime = performance.now() + 1200;
+            const duration = 2000;
+
+            function updatePct() {
+                const elapsed = performance.now() - startTime;
+                if (elapsed < 0) {
+                    requestAnimationFrame(updatePct);
+                    return;
+                }
+                const pct = Math.min(100, Math.floor((elapsed / duration) * 100));
+                if (pctEl) pctEl.textContent = String(pct).padStart(2, '0') + '%';
+                if (pct < 100) requestAnimationFrame(updatePct);
+            }
+            requestAnimationFrame(updatePct);
+
             setTimeout(() => {
-                const splash = document.getElementById('splash-screen');
                 splash.classList.add('hidden');
-                
                 setTimeout(() => {
                     splash.style.display = 'none';
                 }, 800);
-            }, 3500); 
+            }, 3500);
         });
     </script>
 </body>
