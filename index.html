@@ -4,35 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gabriel | Front-end & Web</title>
-    <meta name="description" content="Portfólio de Gabriel — Front-end, One Page, Web Page, Google e Google Maps. Criação de sites modernos, responsivos e com foco em resultados.">
-    <meta name="theme-color" content="#02d9fa">
-    <meta name="author" content="Gabriel">
-
-    <!-- Open Graph -->
-    <meta property="og:title" content="Gabriel | Front-end & Web">
-    <meta property="og:description" content="Front-end, One Page, Web Page, Google e Google Maps. Sites modernos, rápidos e responsivos.">
-    <meta property="og:type" content="website">
-    <meta property="og:locale" content="pt_BR">
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Gabriel | Front-end & Web">
-    <meta name="twitter:description" content="Front-end, One Page, Web Page, Google e Google Maps.">
-
-    <!-- Favicon -->
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2302d9fa'/><text x='50' y='54' font-size='68' font-weight='900' text-anchor='middle' dominant-baseline='middle' fill='%23ff0885' font-family='Arial,sans-serif'>G</text></svg>">
-
-    <!-- Fonts -->
+    <!-- Fonte Montserrat usada em todo o site + Anton só na abertura -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;700;800;900&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    
     <style>
+        /* Cores do portfólio */
         :root {
             --ciano: #02d9fa;
-            --ciano-dark: #007d94;
             --pink: #ff0885;
-            --pink-dark: #d1006e;
             --branco: #FFFFFF;
             --escuro: #111111;
         }
@@ -42,72 +23,43 @@
             padding: 0;
             box-sizing: border-box;
             font-family: 'Montserrat', sans-serif;
-        }
-
-        html {
             scroll-behavior: smooth;
-            scroll-padding-top: 90px;
         }
 
         body {
             background-color: var(--branco);
             color: var(--escuro);
             overflow-x: hidden;
+            /* Espaço para a barra mobile não cobrir o conteúdo no final */
+            padding-bottom: 70px; 
         }
 
-        /* ---- SKIP LINK ---- */
-        .skip-link {
-            position: absolute;
-            left: -9999px;
-            top: 0;
-            background: var(--escuro);
-            color: var(--branco);
-            padding: 12px 20px;
-            z-index: 10000;
-            text-decoration: none;
-            font-weight: 700;
-            border-radius: 0 0 8px 0;
-            transition: left 0.2s ease;
-        }
-        .skip-link:focus {
-            left: 0;
-            outline: 3px solid var(--pink);
-        }
-
-        /* ---- FOCUS VISÍVEL ---- */
-        a:focus-visible,
-        button:focus-visible {
-            outline: 3px solid var(--pink);
-            outline-offset: 3px;
-            border-radius: 8px;
-        }
-
-        /* ---- SPLASH SCREEN ---- */
+        /* ---- TELA DE ABERTURA (SPLASH SCREEN) ---- */
         #splash-screen {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100vh;
-            height: 100dvh;
             background: linear-gradient(135deg, var(--pink) 50%, var(--ciano) 50%);
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             z-index: 9999;
-            transition: opacity 0.6s ease, visibility 0.6s ease;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
             overflow: hidden;
         }
 
         #splash-screen::before {
             content: '';
             position: absolute;
-            inset: 0;
-            background-image:
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
                 linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px);
             background-size: 40px 40px;
+            z-index: 0;
             pointer-events: none;
         }
 
@@ -118,6 +70,7 @@
             height: 150vw;
             background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 60%);
             animation: girarBrilho 10s linear infinite;
+            z-index: 0;
             pointer-events: none;
         }
 
@@ -126,6 +79,7 @@
             visibility: hidden;
         }
 
+        /* Nuvem Abertura */
         .cloud {
             position: absolute;
             width: clamp(300px, 80vw, 700px);
@@ -138,11 +92,10 @@
             transform: translate(-50%, -50%);
             animation: floatCloud 4s ease-in-out infinite alternate, aparecerNuvem 1s ease forwards;
             box-shadow: 0 15px 35px rgba(0,0,0,0.1), inset 0 -10px 20px rgba(0,0,0,0.05);
-            opacity: 0;
+            opacity: 0; 
         }
 
-        .cloud::before,
-        .cloud::after {
+        .cloud::before, .cloud::after {
             content: '';
             position: absolute;
             background: rgba(255, 255, 255, 0.85);
@@ -153,51 +106,52 @@
         .cloud::before {
             width: clamp(150px, 40vw, 320px);
             height: clamp(150px, 40vw, 320px);
-            top: 0;
+            top: calc(clamp(-150px, -40vw, -320px) / 2);
             left: 10%;
-            transform: translateY(-45%);
         }
 
         .cloud::after {
             width: clamp(100px, 25vw, 220px);
             height: clamp(100px, 25vw, 220px);
-            top: 0;
+            top: calc(clamp(-100px, -25vw, -220px) / 2);
             right: 15%;
-            transform: translateY(-40%);
         }
 
-        /* Fonte da abertura: Bebas Neue */
+        /* Texto Abertura — fonte Anton (display bold condensada) */
         .splash-text {
-            font-family: 'Bebas Neue', 'Montserrat', sans-serif;
-            font-size: clamp(80px, 20vw, 260px);
-            font-weight: 400;
+            font-family: 'Anton', 'Montserrat', sans-serif;
+            font-size: clamp(70px, 18vw, 220px);
+            font-weight: 400; /* Anton só tem 400 */
             color: var(--branco);
             text-transform: uppercase;
-            letter-spacing: 0.04em;
+            letter-spacing: 2px; /* Anton precisa de respiro entre as letras */
             line-height: 0.9;
             text-align: center;
             position: relative;
             z-index: 3;
+            
             -webkit-text-stroke: 3px var(--escuro);
-            text-shadow:
-                6px 6px 0 var(--escuro),
-                0 0 24px rgba(255, 255, 255, 0.7);
+            text-shadow: 
+                5px 5px 0 var(--escuro),
+                0 0 20px rgba(255, 255, 255, 0.7);
+            
             opacity: 0;
             transform: translateX(-100vw);
-            animation: correr 1.2s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+            animation: correr 1.5s cubic-bezier(0.19, 1, 0.22, 1) forwards;
         }
 
+        /* Barra de carregamento Abertura */
         .splash-bar-container {
             width: 250px;
             height: 8px;
             background: rgba(0, 0, 0, 0.2);
             border-radius: 10px;
-            margin-top: 40px;
+            margin-top: 40px; 
             overflow: hidden;
             position: relative;
             z-index: 3;
             opacity: 0;
-            animation: aparecerLoader 0.4s ease 0.8s forwards;
+            animation: aparecerLoader 0.5s ease 1s forwards;
         }
 
         .splash-bar {
@@ -206,10 +160,10 @@
             background: var(--branco);
             border-radius: 10px;
             box-shadow: 0 0 10px var(--branco);
-            animation: carregarBarra 1.4s ease-in-out 0.8s forwards;
+            animation: carregarBarra 2.5s ease-in-out forwards;
         }
 
-        /* ---- HEADER ---- */
+        /* ---- MENU SUPERIOR (DESKTOP) ---- */
         header {
             display: flex;
             justify-content: space-between;
@@ -225,14 +179,13 @@
         .logo {
             font-size: 28px;
             font-weight: 900;
-            color: var(--escuro);
+            color: var(--ciano);
             text-transform: uppercase;
             letter-spacing: -1px;
             transition: 0.3s;
-            text-decoration: none;
         }
-
-        .logo:hover { transform: scale(1.08) rotate(-3deg); }
+        
+        .logo:hover { transform: scale(1.1) rotate(-5deg); }
         .logo span { color: var(--pink); }
 
         header nav a {
@@ -250,56 +203,63 @@
             text-shadow: 0 0 10px rgba(255, 8, 133, 0.5);
         }
 
-        /* ---- MOBILE NAV ---- */
-        .mobile-nav { display: none; }
-
-        /* ---- ANIMAÇÕES ---- */
-        @keyframes flutuar {
-            0%   { transform: translateY(0) rotate(0); }
-            50%  { transform: translateY(-25px) rotate(10deg); }
-            100% { transform: translateY(0) rotate(0); }
+        /* ---- BARRA DE SERVIÇO INFERIOR (MOBILE) ---- */
+        .mobile-nav {
+            display: none;
         }
+
+        /* ---- ANIMAÇÕES GERAIS DO SITE ---- */
+        @keyframes flutuar {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(10deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
         @keyframes wobble {
             0%, 100% { transform: rotate(-10deg); }
-            50%      { transform: rotate(10deg); }
+            50% { transform: rotate(10deg); }
         }
+
         @keyframes pulsar {
-            0%   { box-shadow: 0 0 0 0 rgba(255, 8, 133, 0.7); }
-            70%  { box-shadow: 0 0 0 20px rgba(255, 8, 133, 0); }
+            0% { box-shadow: 0 0 0 0 rgba(255, 8, 133, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(255, 8, 133, 0); }
             100% { box-shadow: 0 0 0 0 rgba(255, 8, 133, 0); }
         }
+
         @keyframes rolarTexto {
-            0%   { transform: translateX(0); }
+            0% { transform: translateX(0); }
             100% { transform: translateX(-50%); }
         }
+
         @keyframes cairLetra {
-            0%   { opacity: 0; transform: translateY(-100px) rotate(-30deg) scale(0.5); }
-            70%  { opacity: 1; transform: translateY(20px) rotate(5deg) scale(1.1); }
-            100% { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+            0% { opacity: 0; transform: translateY(-100px) rotate(-30deg) scale(0.5); }
+            70% { opacity: 1; transform: translateY(20px) rotate(5deg) scale(1.1); }
+            100% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
         }
+
         @keyframes aparecerNuvem { to { opacity: 1; } }
         @keyframes floatCloud {
-            0%   { transform: translate(-50%, -50%) translateY(0); }
+            0% { transform: translate(-50%, -50%) translateY(0px); }
             100% { transform: translate(-50%, -50%) translateY(-20px); }
         }
         @keyframes correr {
-            0%   { transform: translateX(-100vw) skewX(-20deg) scaleX(1.3); opacity: 0; }
-            60%  { transform: translateX(5vw) skewX(5deg) scaleX(1); opacity: 1; }
-            80%  { transform: translateX(-2vw) skewX(-2deg); }
+            0% { transform: translateX(-100vw) skewX(-20deg) scaleX(1.3); opacity: 0; }
+            60% { transform: translateX(5vw) skewX(5deg) scaleX(1); opacity: 1; }
+            80% { transform: translateX(-2vw) skewX(-2deg); }
             100% { transform: translateX(0) skewX(0); opacity: 1; }
         }
         @keyframes aparecerLoader { to { opacity: 1; } }
         @keyframes carregarBarra {
-            0%   { width: 0%; }
+            0% { width: 0%; }
+            50% { width: 70%; }
             100% { width: 100%; }
         }
         @keyframes girarBrilho {
-            0%   { transform: rotate(0); }
+            0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
-        @keyframes aparecer { to { opacity: 1; } }
 
-        /* ---- HERO ---- */
+        /* SEÇÃO HERO (Ciano) */
         .hero {
             background-color: var(--ciano);
             padding: 150px 5% 120px 5%;
@@ -314,7 +274,6 @@
             z-index: 0;
             animation: flutuar 6s ease-in-out infinite;
             user-select: none;
-            pointer-events: none;
         }
         .shape { border-radius: 50%; }
         .shape-1 {
@@ -328,13 +287,13 @@
             bottom: -50px; right: -50px;
             animation-delay: 2s;
         }
-
+        
         .animal-bg { font-size: 60px; opacity: 0.9; z-index: 2; }
         .animal-bg .emoji { display: inline-block; animation: wobble 2s ease-in-out infinite; }
         .an-1 { top: 15%; left: 10%; animation-delay: 0.5s; }
-        .an-2 { top: 20%; right: 15%; animation-delay: 1.5s; font-size: 80px; }
+        .an-2 { top: 20%; right: 15%; animation-delay: 1.5s; font-size: 80px;}
         .an-3 { bottom: 15%; left: 20%; animation-delay: 3s; }
-        .an-4 { bottom: 10%; right: 10%; animation-delay: 2.5s; font-size: 70px; }
+        .an-4 { bottom: 10%; right: 10%; animation-delay: 2.5s; font-size: 70px;}
 
         .hero-content { position: relative; z-index: 10; }
 
@@ -344,7 +303,7 @@
             text-transform: uppercase;
             letter-spacing: -3px;
             line-height: 0.9;
-            color: var(--escuro);
+            color: var(--branco);
             margin-bottom: 20px;
             display: flex;
             justify-content: center;
@@ -353,21 +312,18 @@
 
         .hero h1 .letter {
             display: inline-block;
-            opacity: 0;
-            transform: translateY(-100px) rotate(-30deg) scale(0.5);
-            text-shadow: 4px 4px 0px var(--pink), 0 0 20px rgba(255, 8, 133, 0.4);
-        }
-
-        body.loaded .hero h1 .letter {
+            opacity: 0; 
+            text-shadow: 4px 4px 0px var(--pink), 0 0 20px rgba(255, 8, 133, 0.5);
             animation: cairLetra 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
         }
-        body.loaded .hero h1 .letter:nth-child(1) { animation-delay: 0.10s; }
-        body.loaded .hero h1 .letter:nth-child(2) { animation-delay: 0.18s; }
-        body.loaded .hero h1 .letter:nth-child(3) { animation-delay: 0.26s; }
-        body.loaded .hero h1 .letter:nth-child(4) { animation-delay: 0.34s; }
-        body.loaded .hero h1 .letter:nth-child(5) { animation-delay: 0.42s; }
-        body.loaded .hero h1 .letter:nth-child(6) { animation-delay: 0.50s; }
-        body.loaded .hero h1 .letter:nth-child(7) { animation-delay: 0.58s; }
+
+        .hero h1 .letter:nth-child(1) { animation-delay: 3.0s; }
+        .hero h1 .letter:nth-child(2) { animation-delay: 3.1s; }
+        .hero h1 .letter:nth-child(3) { animation-delay: 3.2s; }
+        .hero h1 .letter:nth-child(4) { animation-delay: 3.3s; }
+        .hero h1 .letter:nth-child(5) { animation-delay: 3.4s; }
+        .hero h1 .letter:nth-child(6) { animation-delay: 3.5s; }
+        .hero h1 .letter:nth-child(7) { animation-delay: 3.6s; }
 
         .hero p {
             font-size: 20px;
@@ -375,18 +331,17 @@
             margin: 0 auto 50px auto;
             font-weight: 700;
             color: var(--branco);
-            background: rgba(0, 0, 0, 0.55);
+            background: rgba(0,0,0,0.2);
             padding: 20px 30px;
             border-radius: 50px;
             line-height: 1.5;
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
-            border: 2px solid rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
             opacity: 0;
+            animation: aparecer 1s ease 4.0s forwards;
         }
-        body.loaded .hero p {
-            animation: aparecer 0.8s ease 1.2s forwards;
-        }
+
+        @keyframes aparecer { to { opacity: 1; } }
 
         .btn-group {
             display: flex;
@@ -394,9 +349,7 @@
             gap: 20px;
             flex-wrap: wrap;
             opacity: 0;
-        }
-        body.loaded .btn-group {
-            animation: aparecer 0.8s ease 1.4s forwards;
+            animation: aparecer 1s ease 4.2s forwards;
         }
 
         .btn {
@@ -406,37 +359,37 @@
             font-weight: 900;
             font-size: 16px;
             text-transform: uppercase;
-            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+            transition: all 0.3s ease;
             position: relative;
             z-index: 10;
             cursor: pointer;
-            display: inline-block;
         }
 
         .btn-pink {
-            background-color: var(--pink-dark);
+            background-color: var(--pink);
             color: var(--branco);
-            box-shadow: 0 10px 25px rgba(209, 0, 110, 0.5);
+            box-shadow: 0 10px 25px rgba(255, 8, 133, 0.6);
         }
+
         .btn-pink:hover {
             transform: translateY(-5px) scale(1.05);
-            box-shadow: 0 15px 35px rgba(209, 0, 110, 0.75);
+            box-shadow: 0 15px 35px rgba(255, 8, 133, 0.9);
         }
 
         .btn-branco {
             background-color: var(--branco);
-            color: var(--escuro);
-            border: 2px solid var(--ciano);
+            color: var(--ciano);
             box-shadow: 0 10px 25px rgba(255, 255, 255, 0.5);
         }
+
         .btn-branco:hover {
             transform: translateY(-5px) scale(1.05);
             background-color: var(--ciano);
-            color: var(--escuro);
-            border: 2px solid var(--escuro);
+            color: var(--branco);
+            border: 2px solid var(--branco);
         }
 
-        /* ---- MARQUEE ---- */
+        /* LETREIRO ROLANTE */
         .marquee-container {
             background-color: var(--escuro);
             color: var(--branco);
@@ -445,11 +398,16 @@
             white-space: nowrap;
             display: flex;
             border-bottom: 5px solid var(--ciano);
+            cursor: grab;
         }
+
         .marquee-content {
             display: flex;
             animation: rolarTexto 18s linear infinite;
         }
+
+        .marquee-container:hover .marquee-content { animation-play-state: paused; }
+
         .marquee-content span {
             font-size: 24px;
             font-weight: 900;
@@ -457,9 +415,10 @@
             margin: 0 20px;
             color: var(--ciano);
         }
+        
         .marquee-content span:nth-child(even) { color: var(--pink); }
 
-        /* ---- SERVIÇOS ---- */
+        /* SEÇÃO SERVIÇOS (Pink) */
         .servicos {
             padding: 120px 5%;
             background-color: var(--pink);
@@ -489,23 +448,18 @@
             background: var(--branco);
             border-radius: 40px;
             padding: 50px 40px;
-            transition:
-                opacity 0.6s ease,
-                transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
-                box-shadow 0.4s ease,
-                border-color 0.4s ease;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             box-shadow: 0 20px 40px rgba(0,0,0,0.15);
             border-bottom: 8px solid var(--ciano);
             position: relative;
             text-align: center;
             cursor: pointer;
-            opacity: 0;
         }
-        .card.revealed { opacity: 1; }
+
         .card:hover {
             transform: translateY(-15px) scale(1.03) rotate(1deg);
-            box-shadow: 0 40px 60px rgba(2, 217, 250, 0.55);
-            border-bottom-color: var(--escuro);
+            box-shadow: 0 40px 60px rgba(2, 217, 250, 0.6);
+            border-bottom: 8px solid var(--escuro);
         }
 
         .card .icone {
@@ -521,26 +475,28 @@
             box-shadow: 0 10px 20px rgba(2, 217, 250, 0.5);
             transition: 0.4s;
         }
+
         .card:hover .icone {
             background-color: var(--pink);
-            transform: rotate(360deg) scale(1.1);
+            transform: rotate(360deg) scale(1.1); 
             box-shadow: 0 10px 20px rgba(255, 8, 133, 0.5);
         }
 
         .card h3 {
             font-size: 26px;
             margin-bottom: 15px;
-            color: var(--pink-dark);
+            color: var(--pink);
             font-weight: 900;
             text-transform: uppercase;
             letter-spacing: -1px;
         }
 
-        .card p { color: #333; font-weight: 600; font-size: 16px; }
+        .card p { color: #444; font-weight: 600; font-size: 16px; }
 
-        /* ---- CONTATO ---- */
+        /* SEÇÃO CONTATO (Ciano) */
         .contato {
             background-color: var(--ciano);
+            color: var(--branco);
             padding: 120px 5%;
             text-align: center;
             position: relative;
@@ -553,7 +509,6 @@
             margin-bottom: 20px;
             text-transform: uppercase;
             letter-spacing: -2px;
-            color: var(--escuro);
             text-shadow: 4px 4px 0px var(--pink);
             position: relative;
             z-index: 2;
@@ -562,23 +517,21 @@
         .contato .subtitulo {
             margin-bottom: 30px;
             font-size: 20px;
-            font-weight: 800;
-            color: var(--escuro);
+            font-weight: 700;
             position: relative;
             z-index: 2;
         }
 
         .contact-info {
-            background: rgba(0, 0, 0, 0.55);
+            background: rgba(0,0,0,0.15);
             display: inline-block;
             padding: 25px 40px;
             border-radius: 30px;
             margin-bottom: 40px;
             position: relative;
             z-index: 2;
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
-            border: 2px solid rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
         }
 
         .contact-info p {
@@ -588,6 +541,7 @@
             margin-bottom: 10px;
             letter-spacing: 1px;
         }
+        
         .contact-info p:last-child { margin-bottom: 0; }
 
         .btn-contato {
@@ -597,72 +551,28 @@
             z-index: 2;
         }
 
-        /* ---- FOOTER ---- */
+        /* RODAPÉ */
         footer {
             background-color: var(--branco);
-            color: var(--escuro);
+            color: var(--ciano);
             text-align: center;
             padding: 40px;
             font-size: 16px;
-            font-weight: 800;
+            font-weight: 900;
             text-transform: uppercase;
             border-top: 5px solid var(--pink);
         }
 
-        /* ---- BACK TO TOP ---- */
-        .back-to-top {
-            position: fixed;
-            bottom: 30px;
-            right: 25px;
-            width: 52px;
-            height: 52px;
-            border-radius: 50%;
-            background: var(--pink-dark);
-            color: var(--branco);
-            border: none;
-            font-size: 22px;
-            font-weight: 900;
-            cursor: pointer;
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(20px);
-            transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease, background-color 0.3s ease;
-            z-index: 998;
-            box-shadow: 0 8px 25px rgba(209, 0, 110, 0.45);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .back-to-top.visible {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-        }
-        .back-to-top:hover {
-            background-color: var(--pink);
-            transform: translateY(-4px) scale(1.08);
-        }
-
-        /* ---- REDUCED MOTION ---- */
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-                scroll-behavior: auto !important;
-            }
-            .marquee-content { animation: none !important; }
-        }
-
-        /* ---- RESPONSIVIDADE ---- */
+        /* ---- RESPONSIVIDADE (CELULAR) ---- */
         @media (max-width: 768px) {
-            body { padding-bottom: 85px; }
-
             header {
-                justify-content: center;
+                justify-content: center; 
                 padding: 15px 5%;
             }
-            header nav { display: none; }
+            
+            header nav {
+                display: none; 
+            }
 
             .mobile-nav {
                 display: flex;
@@ -677,6 +587,7 @@
                 box-shadow: 0 -5px 20px rgba(0,0,0,0.3);
                 justify-content: space-around;
             }
+
             .mobile-nav a {
                 text-decoration: none;
                 color: var(--branco);
@@ -688,37 +599,37 @@
                 gap: 5px;
                 transition: 0.3s;
             }
-            .mobile-nav a .icon { font-size: 24px; }
-            .mobile-nav a:hover,
-            .mobile-nav a:active {
+
+            .mobile-nav a .icon {
+                font-size: 24px;
+            }
+
+            .mobile-nav a:hover, .mobile-nav a:active {
                 color: var(--pink);
                 transform: translateY(-3px);
             }
 
             .hero { padding: 100px 5% 80px 5%; }
             .hero h1 { font-size: 60px; }
-            .hero p { font-size: 16px; padding: 16px 20px; border-radius: 30px; }
             .card { padding: 30px; }
             .animal-bg { font-size: 40px; opacity: 0.5; }
-
+            
             .btn-group { flex-direction: column; width: 100%; align-items: center; }
             .btn { width: 100%; text-align: center; }
-
+            
             .contact-info { padding: 20px; width: 90%; }
-            .contact-info p { font-size: 14px; word-break: break-word; }
-
-            .back-to-top { bottom: 95px; right: 15px; width: 46px; height: 46px; }
-
-            footer { padding-bottom: 100px; }
+            .contact-info p { font-size: 14px; word-break: break-all; }
+            
+            .splash-text { letter-spacing: 1px; font-size: clamp(60px, 20vw, 140px); } /* Ajuste fino para celular */
+            
+            footer { padding-bottom: 90px; }
         }
     </style>
 </head>
 <body>
 
-    <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
-
-    <!-- SPLASH -->
-    <div id="splash-screen" aria-hidden="true">
+    <!-- TELA DE ABERTURA -->
+    <div id="splash-screen">
         <div class="cloud"></div>
         <div class="splash-text">Gabriel</div>
         <div class="splash-bar-container">
@@ -726,243 +637,164 @@
         </div>
     </div>
 
-    <!-- FALLBACK SEM JS -->
-    <noscript>
-        <style>
-            #splash-screen { display: none !important; }
-            .hero h1 .letter,
-            .hero p,
-            .btn-group,
-            .card { opacity: 1 !important; animation: none !important; transform: none !important; }
-        </style>
-    </noscript>
-
-    <!-- HEADER -->
+    <!-- Menu do Topo (Desktop) -->
     <header>
-        <a href="#inicio" class="logo" aria-label="Gabriel - Início">Gabriel<span>.</span></a>
-        <nav aria-label="Menu principal">
+        <div class="logo">Gabriel<span>.</span></div>
+        <nav>
             <a href="#inicio">Início</a>
             <a href="#servicos">O que faço</a>
             <a href="#contato">Contato</a>
         </nav>
     </header>
 
-    <main id="conteudo">
+    <!-- MENU INFERIOR (Só aparece no celular) -->
+    <nav class="mobile-nav">
+        <a href="#inicio">
+            <span class="icon">🏠</span>
+            Início
+        </a>
+        <a href="#servicos">
+            <span class="icon">💻</span>
+            Serviços
+        </a>
+        <a href="#contato">
+            <span class="icon">📞</span>
+            Contato
+        </a>
+    </nav>
 
-        <!-- MENU MOBILE -->
-        <nav class="mobile-nav" aria-label="Menu mobile">
-            <a href="#inicio">
-                <span class="icon" aria-hidden="true">🏠</span>
-                Início
-            </a>
-            <a href="#servicos">
-                <span class="icon" aria-hidden="true">💻</span>
-                Serviços
-            </a>
-            <a href="#contato">
-                <span class="icon" aria-hidden="true">📞</span>
-                Contato
-            </a>
-        </nav>
-
-        <!-- HERO -->
-        <section class="hero" id="inicio">
-            <div class="floating-element shape shape-1" aria-hidden="true"></div>
-            <div class="floating-element shape shape-2" aria-hidden="true"></div>
-            <div class="floating-element animal-bg an-1" aria-hidden="true"><span class="emoji">🦊</span></div>
-            <div class="floating-element animal-bg an-2" aria-hidden="true"><span class="emoji">🐸</span></div>
-            <div class="floating-element animal-bg an-3" aria-hidden="true"><span class="emoji">🐶</span></div>
-            <div class="floating-element animal-bg an-4" aria-hidden="true"><span class="emoji">🚀</span></div>
-
-            <div class="hero-content">
-                <h1 aria-label="Gabriel">
-                    <span class="letter" aria-hidden="true">G</span>
-                    <span class="letter" aria-hidden="true">A</span>
-                    <span class="letter" aria-hidden="true">B</span>
-                    <span class="letter" aria-hidden="true">R</span>
-                    <span class="letter" aria-hidden="true">I</span>
-                    <span class="letter" aria-hidden="true">E</span>
-                    <span class="letter" aria-hidden="true">L</span>
-                </h1>
-
-                <p>Faço Front-end, One Page e Web Page.<br>
-                Coloco seu site no <b>Google e Google Maps</b>, melhoro o desempenho do alcance dos seus serviços e <b>faço a diferença</b> no seu projeto!</p>
-
-                <div class="btn-group">
-                    <a href="#servicos" class="btn btn-pink">Ver Serviços</a>
-                    <a href="#contato" class="btn btn-branco">Falar Comigo</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- MARQUEE -->
-        <div class="marquee-container" aria-hidden="true">
-            <div class="marquee-content">
-                <span>✦ FRONT-END</span>
-                <span>✦ ONE PAGE</span>
-                <span>✦ WEB PAGE</span>
-                <span>✦ GOOGLE &amp; MAPS</span>
-                <span>✦ ALCANCE &amp; DESEMPENHO</span>
-                <span>✦ FAÇO A DIFERENÇA</span>
-                <span>✦ FRONT-END</span>
-                <span>✦ ONE PAGE</span>
-                <span>✦ WEB PAGE</span>
-                <span>✦ GOOGLE &amp; MAPS</span>
-                <span>✦ ALCANCE &amp; DESEMPENHO</span>
-                <span>✦ FAÇO A DIFERENÇA</span>
+    <!-- Capa do Site (Ciano) -->
+    <section class="hero" id="inicio">
+        <div class="floating-element shape shape-1"></div>
+        <div class="floating-element shape shape-2"></div>
+        <div class="floating-element animal-bg an-1"><span class="emoji">🦊</span></div>
+        <div class="floating-element animal-bg an-2"><span class="emoji">🐸</span></div>
+        <div class="floating-element animal-bg an-3"><span class="emoji">🐶</span></div>
+        <div class="floating-element animal-bg an-4"><span class="emoji">🚀</span></div>
+        
+        <div class="hero-content">
+            <h1>
+                <span class="letter">G</span>
+                <span class="letter">A</span>
+                <span class="letter">B</span>
+                <span class="letter">R</span>
+                <span class="letter">I</span>
+                <span class="letter">E</span>
+                <span class="letter">L</span>
+            </h1>
+            
+            <p>Faço Front-end, One Page e Web Page.<br>
+            Coloco seu site no <b>Google e Google Maps</b>, melhoro o desempenho do alcance dos seus serviços e <b>faço a diferença</b> no seu projeto!</p>
+            
+            <div class="btn-group">
+                <a href="#servicos" class="btn btn-pink">Ver Serviços</a>
+                <a href="#contato" class="btn btn-branco">Falar Comigo</a>
             </div>
         </div>
+    </section>
 
-        <!-- SERVIÇOS -->
-        <section class="servicos" id="servicos">
-            <h2 class="titulo-secao">O Que Eu Faço</h2>
-            <div class="grid-servicos">
+    <!-- Letreiro Animado -->
+    <div class="marquee-container">
+        <div class="marquee-content">
+            <span>✦ FRONT-END</span>
+            <span>✦ ONE PAGE</span>
+            <span>✦ WEB PAGE</span>
+            <span>✦ GOOGLE & MAPS</span>
+            <span>✦ ALCANCE & DESEMPENHO</span>
+            <span>✦ FAÇO A DIFERENÇA</span>
+            <span>✦ FRONT-END</span>
+            <span>✦ ONE PAGE</span>
+            <span>✦ WEB PAGE</span>
+            <span>✦ GOOGLE & MAPS</span>
+            <span>✦ ALCANCE & DESEMPENHO</span>
+            <span>✦ FAÇO A DIFERENÇA</span>
+        </div>
+    </div>
 
-                <div class="card">
-                    <div class="icone" aria-hidden="true">💻</div>
-                    <h3>Front-end</h3>
-                    <p>Desenvolvimento de interfaces modernas, responsivas e focadas na melhor experiência para o usuário.</p>
-                </div>
-
-                <div class="card">
-                    <div class="icone" aria-hidden="true">⚡</div>
-                    <h3>One Page</h3>
-                    <p>Criação de sites de página única, diretos ao ponto, com design incrível e navegação super fluida.</p>
-                </div>
-
-                <div class="card">
-                    <div class="icone" aria-hidden="true">🌐</div>
-                    <h3>Web Page</h3>
-                    <p>Construção de páginas web completas e funcionais, ajudando a tirar o seu projeto do papel.</p>
-                </div>
-
-                <div class="card">
-                    <div class="icone" aria-hidden="true">🗺️</div>
-                    <h3>Google &amp; Maps</h3>
-                    <p>Coloco o seu site no Google e no Google Maps para que os seus clientes encontrem você com facilidade.</p>
-                </div>
-
-                <div class="card">
-                    <div class="icone" aria-hidden="true">🚀</div>
-                    <h3>Alcance</h3>
-                    <p>Melhoro o desempenho e o alcance dos serviços da sua empresa, atraindo mais olhares para o seu negócio.</p>
-                </div>
-
-                <div class="card">
-                    <div class="icone" aria-hidden="true">🐼</div>
-                    <h3>Faço a Diferença</h3>
-                    <p>Não entrego apenas código. Meu compromisso é fazer a diferença real no seu projeto e nos seus resultados.</p>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- CONTATO -->
-        <section class="contato" id="contato">
-            <div class="floating-element shape shape-1" aria-hidden="true" style="left: auto; right: -100px; top: -100px; animation-delay: 1s;"></div>
-            <div class="floating-element animal-bg" aria-hidden="true" style="left: 5%; bottom: 10%; font-size: 80px;"><span class="emoji">🐱</span></div>
-            <div class="floating-element animal-bg" aria-hidden="true" style="right: 10%; top: 20%; font-size: 70px; animation-delay: 2s;"><span class="emoji">🐸</span></div>
-
-            <h2>Vamos Construir Juntos?</h2>
-            <p class="subtitulo">Me chame para ajudarmos no seu projeto e aumentar seu alcance!</p>
-
-            <div class="contact-info">
-                <p>📧 gabriel.fracheta.souza@escola.pr.gov.br</p>
-                <p>📱 (43) 99672-7780</p>
+    <!-- Seção de Serviços (Pink) -->
+    <section class="servicos" id="servicos">
+        <h2 class="titulo-secao">O Que Eu Faço</h2>
+        <div class="grid-servicos">
+            
+            <div class="card">
+                <div class="icone">💻</div>
+                <h3>Front-end</h3>
+                <p>Desenvolvimento de interfaces modernas, responsivas e focadas na melhor experiência para o usuário.</p>
             </div>
 
-            <br><br>
-
-            <div class="btn-group" style="opacity: 1; animation: none; margin-top: 10px;">
-                <a href="mailto:gabriel.fracheta.souza@escola.pr.gov.br" class="btn btn-pink btn-contato">Enviar E-mail 📧</a>
-                <a href="https://wa.me/5543996727780?text=Ol%C3%A1%20Gabriel!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20falar%20sobre%20um%20projeto."
-                   target="_blank" rel="noopener noreferrer" class="btn btn-branco">Chamar no Zap 📱</a>
+            <div class="card">
+                <div class="icone">⚡</div>
+                <h3>One Page</h3>
+                <p>Criação de sites de página única, diretos ao ponto, com design incrível e navegação super fluida.</p>
             </div>
-        </section>
 
-    </main>
+            <div class="card">
+                <div class="icone">🌐</div>
+                <h3>Web Page</h3>
+                <p>Construção de páginas web completas e funcionais, ajudando a tirar o seu projeto do papel.</p>
+            </div>
 
+            <div class="card">
+                <div class="icone">🗺️</div>
+                <h3>Google & Maps</h3>
+                <p>Coloco o seu site no Google e no Google Maps para que os seus clientes encontrem você com facilidade.</p>
+            </div>
+
+            <div class="card">
+                <div class="icone">🚀</div>
+                <h3>Alcance</h3>
+                <p>Melhoro o desempenho e o alcance dos serviços da sua empresa, atraindo mais olhares para o seu negócio.</p>
+            </div>
+
+            <div class="card">
+                <div class="icone">🐼</div>
+                <h3>Faço a Diferença</h3>
+                <p>Não entrego apenas código. Meu compromisso é fazer a diferença real no seu projeto e nos seus resultados.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contato (Ciano) -->
+    <section class="contato" id="contato">
+        <div class="floating-element shape shape-1" style="left: auto; right: -100px; top: -100px; animation-delay: 1s;"></div>
+        <div class="floating-element animal-bg" style="left: 5%; bottom: 10%; font-size: 80px; animation-delay: 0s;"><span class="emoji">🐱</span></div>
+        <div class="floating-element animal-bg" style="right: 10%; top: 20%; font-size: 70px; animation-delay: 2s;"><span class="emoji">🐸</span></div>
+
+        <h2>Vamos Construir Juntos?</h2>
+        <p class="subtitulo">Me chame para ajudarmos no seu projeto e aumentar seu alcance!</p>
+        
+        <div class="contact-info">
+            <p>📧 gabriel.fracheta.souza@escola.pr.gov.br</p>
+            <p>📱 (43) 99672-7780</p>
+        </div>
+        
+        <br><br>
+        
+        <div class="btn-group" style="opacity: 1; animation: none; margin-top: 10px;">
+            <a href="mailto:gabriel.fracheta.souza@escola.pr.gov.br" class="btn btn-pink btn-contato">Enviar E-mail 📧</a>
+            
+            <a href="https://wa.me/5543996727780?text=Ol%C3%A1%20Gabriel!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20falar%20sobre%20um%20projeto." target="_blank" class="btn btn-branco">Chamar no Zap 📱</a>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
     <footer>
-        <p>&copy; <span id="year">2024</span> Gabriel. Todos os direitos reservados.</p>
+        <p>&copy; 2024 Gabriel. Todos os direitos reservados.</p>
     </footer>
 
-    <button id="backToTop" class="back-to-top" aria-label="Voltar ao topo">↑</button>
-
-    <!-- SCRIPT -->
+    <!-- SCRIPT PARA ESCONDER A TELA DE ABERTURA -->
     <script>
-        (function () {
-            const splash = document.getElementById('splash-screen');
-            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-            // Se o usuário prefere menos movimento, pula a splash
-            if (prefersReducedMotion) {
-                if (splash) splash.style.display = 'none';
-                document.body.classList.add('loaded');
-            } else {
-                window.addEventListener('load', () => {
-                    setTimeout(() => {
-                        if (splash) splash.classList.add('hidden');
-                        document.body.classList.add('loaded');
-                        setTimeout(() => {
-                            if (splash) splash.style.display = 'none';
-                        }, 700);
-                    }, 2200);
-                });
-            }
-
-            // Ano dinâmico
-            const yearEl = document.getElementById('year');
-            if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-            // Botão voltar ao topo
-            const backToTop = document.getElementById('backToTop');
-            if (backToTop) {
-                window.addEventListener('scroll', () => {
-                    if (window.scrollY > 500) {
-                        backToTop.classList.add('visible');
-                    } else {
-                        backToTop.classList.remove('visible');
-                    }
-                }, { passive: true });
-
-                backToTop.addEventListener('click', () => {
-                    window.scrollTo({
-                        top: 0,
-                        behavior: prefersReducedMotion ? 'auto' : 'smooth'
-                    });
-                });
-            }
-
-            // Reveal dos cards
-            const cards = document.querySelectorAll('.card');
-            if ('IntersectionObserver' in window && cards.length) {
-                const observer = new IntersectionObserver((entries) => {
-                    entries.forEach((entry) => {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add('revealed');
-                            observer.unobserve(entry.target);
-                        }
-                    });
-                }, { threshold: 0.12 });
-                cards.forEach((card) => observer.observe(card));
-            } else {
-                cards.forEach((card) => card.classList.add('revealed'));
-            }
-        })();
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const splash = document.getElementById('splash-screen');
+                splash.classList.add('hidden');
+                
+                setTimeout(() => {
+                    splash.style.display = 'none';
+                }, 800);
+            }, 3500); 
+        });
     </script>
-
-    <!-- DADOS ESTRUTURADOS -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Gabriel",
-        "jobTitle": "Desenvolvedor Front-end",
-        "email": "mailto:gabriel.fracheta.souza@escola.pr.gov.br",
-        "telephone": "+55-43-99672-7780",
-        "knowsAbout": ["Front-end", "One Page", "Web Page", "SEO", "Google Maps"]
-    }
-    </script>
-
 </body>
 </html>
