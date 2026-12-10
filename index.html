@@ -4,7 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gabriel | Front-end & Web</title>
-    <!-- Fonte Montserrat usada em todo o site + Anton só na abertura -->
+
+    <!-- Favicon (o desenho do G na aba) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2302d9fa'/><text x='50' y='54' font-size='68' font-weight='900' text-anchor='middle' dominant-baseline='middle' fill='%23ff0885' font-family='Arial,sans-serif'>G</text></svg>">
+
+    <!-- Montserrat (site) + Anton (tela de abertura) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
@@ -34,44 +38,20 @@
             padding-bottom: 70px; 
         }
 
-        /* ---- TELA DE ABERTURA (SPLASH SCREEN) ---- */
+        /* ============================================
+           NOVA TELA DE ABERTURA (SPLASH SCREEN)
+           ============================================ */
         #splash-screen {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100vh;
-            background: linear-gradient(135deg, var(--pink) 50%, var(--ciano) 50%);
+            inset: 0;
+            background: #0a0a0a;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             z-index: 9999;
-            transition: opacity 0.8s ease, visibility 0.8s ease;
             overflow: hidden;
-        }
-
-        #splash-screen::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background-image: 
-                linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px);
-            background-size: 40px 40px;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        #splash-screen::after {
-            content: '';
-            position: absolute;
-            width: 150vw;
-            height: 150vw;
-            background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 60%);
-            animation: girarBrilho 10s linear infinite;
-            z-index: 0;
-            pointer-events: none;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
         }
 
         #splash-screen.hidden {
@@ -79,89 +59,134 @@
             visibility: hidden;
         }
 
-        /* Nuvem Abertura */
-        .cloud {
+        /* Blobs de luz animados */
+        .splash-blob {
             position: absolute;
-            width: clamp(300px, 80vw, 700px);
-            height: clamp(80px, 20vw, 180px);
-            background: rgba(255, 255, 255, 0.85);
-            border-radius: 100px;
-            z-index: 1;
-            top: 45%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            animation: floatCloud 4s ease-in-out infinite alternate, aparecerNuvem 1s ease forwards;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.1), inset 0 -10px 20px rgba(0,0,0,0.05);
-            opacity: 0; 
-        }
-
-        .cloud::before, .cloud::after {
-            content: '';
-            position: absolute;
-            background: rgba(255, 255, 255, 0.85);
             border-radius: 50%;
-            box-shadow: inset 0 -10px 20px rgba(0,0,0,0.05);
+            filter: blur(90px);
+            z-index: 0;
+            will-change: transform;
         }
 
-        .cloud::before {
-            width: clamp(150px, 40vw, 320px);
-            height: clamp(150px, 40vw, 320px);
-            top: calc(clamp(-150px, -40vw, -320px) / 2);
-            left: 10%;
+        .splash-blob-1 {
+            width: 55vw;
+            height: 55vw;
+            max-width: 600px;
+            max-height: 600px;
+            background: var(--pink);
+            top: -15%;
+            left: -10%;
+            opacity: 0.55;
+            animation: blobMove1 7s ease-in-out infinite alternate;
         }
 
-        .cloud::after {
-            width: clamp(100px, 25vw, 220px);
-            height: clamp(100px, 25vw, 220px);
-            top: calc(clamp(-100px, -25vw, -220px) / 2);
-            right: 15%;
+        .splash-blob-2 {
+            width: 50vw;
+            height: 50vw;
+            max-width: 550px;
+            max-height: 550px;
+            background: var(--ciano);
+            bottom: -15%;
+            right: -10%;
+            opacity: 0.5;
+            animation: blobMove2 6s ease-in-out infinite alternate;
         }
 
-        /* Texto Abertura — fonte Anton (display bold condensada) */
+        @keyframes blobMove1 {
+            0%   { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(15%, 10%) scale(1.25); }
+        }
+        @keyframes blobMove2 {
+            0%   { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-15%, -10%) scale(1.2); }
+        }
+
+        /* Grade sutil */
+        .splash-grid {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 55px 55px;
+            z-index: 1;
+            pointer-events: none;
+            -webkit-mask-image: radial-gradient(circle at center, black 20%, transparent 75%);
+            mask-image: radial-gradient(circle at center, black 20%, transparent 75%);
+        }
+
+        /* Texto GABRIEL — revelação letra por letra */
         .splash-text {
             font-family: 'Anton', 'Montserrat', sans-serif;
             font-size: clamp(70px, 18vw, 220px);
-            font-weight: 400; /* Anton só tem 400 */
             color: var(--branco);
             text-transform: uppercase;
-            letter-spacing: 2px; /* Anton precisa de respiro entre as letras */
-            line-height: 0.9;
-            text-align: center;
+            letter-spacing: 0.04em;
+            line-height: 1;
             position: relative;
-            z-index: 3;
-            
-            -webkit-text-stroke: 3px var(--escuro);
-            text-shadow: 
-                5px 5px 0 var(--escuro),
-                0 0 20px rgba(255, 255, 255, 0.7);
-            
-            opacity: 0;
-            transform: translateX(-100vw);
-            animation: correr 1.5s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+            z-index: 2;
+            display: flex;
+            perspective: 800px;
+            filter: 
+                drop-shadow(0 0 25px rgba(2, 217, 250, 0.6))
+                drop-shadow(0 0 50px rgba(255, 8, 133, 0.4));
         }
 
-        /* Barra de carregamento Abertura */
+        .splash-text span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(120%) rotateX(-90deg);
+            transform-origin: center bottom;
+            animation: letterReveal 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            will-change: transform, opacity;
+        }
+
+        .splash-text span:nth-child(1) { animation-delay: 0.20s; }
+        .splash-text span:nth-child(2) { animation-delay: 0.30s; }
+        .splash-text span:nth-child(3) { animation-delay: 0.40s; }
+        .splash-text span:nth-child(4) { animation-delay: 0.50s; }
+        .splash-text span:nth-child(5) { animation-delay: 0.60s; }
+        .splash-text span:nth-child(6) { animation-delay: 0.70s; }
+        .splash-text span:nth-child(7) { animation-delay: 0.80s; }
+
+        @keyframes letterReveal {
+            to {
+                opacity: 1;
+                transform: translateY(0) rotateX(0);
+            }
+        }
+
+        /* Barra de carregamento em gradiente */
         .splash-bar-container {
-            width: 250px;
-            height: 8px;
-            background: rgba(0, 0, 0, 0.2);
+            position: absolute;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: clamp(180px, 50vw, 280px);
+            height: 3px;
+            background: rgba(255, 255, 255, 0.12);
             border-radius: 10px;
-            margin-top: 40px; 
             overflow: hidden;
-            position: relative;
             z-index: 3;
             opacity: 0;
-            animation: aparecerLoader 0.5s ease 1s forwards;
+            animation: fadeIn 0.4s ease 1.2s forwards;
         }
 
         .splash-bar {
-            width: 0%;
             height: 100%;
-            background: var(--branco);
+            width: 0%;
+            background: linear-gradient(90deg, var(--ciano), var(--pink));
             border-radius: 10px;
-            box-shadow: 0 0 10px var(--branco);
-            animation: carregarBarra 2.5s ease-in-out forwards;
+            box-shadow: 0 0 12px rgba(2, 217, 250, 0.9);
+            animation: loadBar 2s ease-in-out 1.2s forwards;
         }
+
+        @keyframes fadeIn { to { opacity: 1; } }
+        @keyframes loadBar { to { width: 100%; } }
+
+        /* ============================================
+           FIM DA TELA DE ABERTURA
+           ============================================ */
 
         /* ---- MENU SUPERIOR (DESKTOP) ---- */
         header {
@@ -237,27 +262,7 @@
             100% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
         }
 
-        @keyframes aparecerNuvem { to { opacity: 1; } }
-        @keyframes floatCloud {
-            0% { transform: translate(-50%, -50%) translateY(0px); }
-            100% { transform: translate(-50%, -50%) translateY(-20px); }
-        }
-        @keyframes correr {
-            0% { transform: translateX(-100vw) skewX(-20deg) scaleX(1.3); opacity: 0; }
-            60% { transform: translateX(5vw) skewX(5deg) scaleX(1); opacity: 1; }
-            80% { transform: translateX(-2vw) skewX(-2deg); }
-            100% { transform: translateX(0) skewX(0); opacity: 1; }
-        }
-        @keyframes aparecerLoader { to { opacity: 1; } }
-        @keyframes carregarBarra {
-            0% { width: 0%; }
-            50% { width: 70%; }
-            100% { width: 100%; }
-        }
-        @keyframes girarBrilho {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
+        @keyframes aparecer { to { opacity: 1; } }
 
         /* SEÇÃO HERO (Ciano) */
         .hero {
@@ -340,8 +345,6 @@
             opacity: 0;
             animation: aparecer 1s ease 4.0s forwards;
         }
-
-        @keyframes aparecer { to { opacity: 1; } }
 
         .btn-group {
             display: flex;
@@ -620,18 +623,20 @@
             .contact-info { padding: 20px; width: 90%; }
             .contact-info p { font-size: 14px; word-break: break-all; }
             
-            .splash-text { letter-spacing: 1px; font-size: clamp(60px, 20vw, 140px); } /* Ajuste fino para celular */
-            
             footer { padding-bottom: 90px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- TELA DE ABERTURA -->
-    <div id="splash-screen">
-        <div class="cloud"></div>
-        <div class="splash-text">Gabriel</div>
+    <!-- NOVA TELA DE ABERTURA -->
+    <div id="splash-screen" aria-hidden="true">
+        <div class="splash-blob splash-blob-1"></div>
+        <div class="splash-blob splash-blob-2"></div>
+        <div class="splash-grid"></div>
+        <div class="splash-text">
+            <span>G</span><span>A</span><span>B</span><span>R</span><span>I</span><span>E</span><span>L</span>
+        </div>
         <div class="splash-bar-container">
             <div class="splash-bar"></div>
         </div>
@@ -780,7 +785,7 @@
 
     <!-- Rodapé -->
     <footer>
-        <p>&copy; 2024 Gabriel. Todos os direitos reservados.</p>
+        <p>&copy; 2026 Gabriel. Todos os direitos reservados.</p>
     </footer>
 
     <!-- SCRIPT PARA ESCONDER A TELA DE ABERTURA -->
