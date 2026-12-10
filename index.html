@@ -3,15 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfólio - Gabriel</title>
+    <title>Gabriel | Portfólio Criativo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
-        /* Cores exatas da sua imagem */
+        /* Cores Exatas da Imagem */
         :root {
             --ciano: #40C3D6;
-            --branco: #FFFFFF;
             --pink: #EC3F97;
-            --texto-escuro: #1A202C;
+            --branco: #FFFFFF;
+            --escuro: #111111;
         }
 
         * {
@@ -19,12 +21,13 @@
             padding: 0;
             box-sizing: border-box;
             font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
         }
 
         body {
             background-color: var(--branco);
-            color: var(--texto-escuro);
-            line-height: 1.6;
+            color: var(--escuro);
+            overflow-x: hidden;
         }
 
         /* MENU (20% Branco) */
@@ -32,12 +35,12 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 20px 5%;
+            padding: 25px 5%;
             background-color: var(--branco);
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
             position: sticky;
             top: 0;
             z-index: 100;
+            box-shadow: 0 5px 20px rgba(64, 195, 214, 0.2); /* Sombra ciano suave */
         }
 
         .logo {
@@ -45,6 +48,7 @@
             font-weight: 900;
             color: var(--ciano);
             text-transform: uppercase;
+            letter-spacing: -1px;
         }
 
         .logo span {
@@ -53,46 +57,71 @@
 
         nav a {
             text-decoration: none;
-            color: var(--texto-escuro);
-            font-weight: 700;
-            margin-left: 20px;
-            font-size: 14px;
-            transition: color 0.3s;
+            color: var(--escuro);
+            font-weight: 800;
+            margin-left: 25px;
+            font-size: 15px;
+            text-transform: uppercase;
+            transition: 0.3s;
         }
 
         nav a:hover {
-            color: var(--ciano);
+            color: var(--pink);
+            text-shadow: 0 0 10px rgba(236, 63, 151, 0.5);
         }
 
         /* SEÇÃO HERO (40% Ciano) */
         .hero {
             background-color: var(--ciano);
-            padding: 120px 5%;
+            padding: 150px 5% 120px 5%;
             text-align: center;
-            border-bottom-left-radius: 60px;
-            border-bottom-right-radius: 60px;
-            color: var(--branco);
+            position: relative;
+            overflow: hidden;
+            border-bottom: 10px solid var(--pink); /* Linha divisória vibrante */
+        }
+
+        /* Formas flutuantes no fundo para dar vida */
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            z-index: 0;
+        }
+        .shape-1 {
+            width: 300px; height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            top: -100px; left: -100px;
+        }
+        .shape-2 {
+            width: 200px; height: 200px;
+            background: rgba(236, 63, 151, 0.2);
+            bottom: -50px; right: -50px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
         }
 
         .hero h1 {
-            font-size: 70px;
+            font-size: clamp(50px, 8vw, 100px); /* Fonte gigante e responsiva */
             font-weight: 900;
             text-transform: uppercase;
-            letter-spacing: -1px;
+            letter-spacing: -3px;
+            line-height: 0.9;
+            color: var(--branco);
             margin-bottom: 20px;
-            line-height: 1.1;
-        }
-
-        .hero h1 .destaque {
-            color: var(--pink);
-            -webkit-text-stroke: 3px var(--branco);
+            text-shadow: 4px 4px 0px var(--pink); /* Sombra dura vibrante */
         }
 
         .hero p {
             font-size: 20px;
-            max-width: 650px;
-            margin: 0 auto 40px auto;
+            max-width: 700px;
+            margin: 0 auto 50px auto;
             font-weight: 700;
+            color: var(--branco);
+            background: rgba(0,0,0,0.1);
+            padding: 15px 30px;
+            border-radius: 50px;
         }
 
         .btn-group {
@@ -103,123 +132,140 @@
         }
 
         .btn {
-            padding: 18px 40px;
+            padding: 20px 45px;
             border-radius: 50px;
             text-decoration: none;
             font-weight: 900;
             font-size: 16px;
             text-transform: uppercase;
             transition: all 0.3s ease;
-            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
         }
 
         /* Botão Pink (40% Pink) */
         .btn-pink {
             background-color: var(--pink);
             color: var(--branco);
-            border: 3px solid var(--pink);
+            box-shadow: 0 10px 25px rgba(236, 63, 151, 0.6); /* Glow Pink */
         }
 
         .btn-pink:hover {
-            background-color: transparent;
-            color: var(--pink);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(236, 63, 151, 0.8);
         }
 
         /* Botão Branco (20% Branco) */
         .btn-branco {
             background-color: var(--branco);
             color: var(--ciano);
-            border: 3px solid var(--branco);
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.4);
         }
 
         .btn-branco:hover {
-            background-color: transparent;
+            transform: translateY(-5px) scale(1.05);
+            background-color: var(--ciano);
             color: var(--branco);
+            border: 2px solid var(--branco);
         }
 
         /* SEÇÃO PROJETOS (40% Pink) */
         .projetos {
-            padding: 100px 5%;
+            padding: 120px 5%;
             background-color: var(--pink);
-            border-bottom-left-radius: 60px;
-            border-bottom-right-radius: 60px;
+            position: relative;
         }
 
         .titulo-secao {
             text-align: center;
-            font-size: 48px;
+            font-size: clamp(40px, 6vw, 70px);
             font-weight: 900;
             text-transform: uppercase;
-            margin-bottom: 60px;
+            margin-bottom: 70px;
             color: var(--branco);
-            -webkit-text-stroke: 1px var(--branco);
+            letter-spacing: -2px;
+            text-shadow: 3px 3px 0px var(--ciano);
         }
 
         .grid-projetos {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
         }
 
         /* Cartões de Projeto (20% Branco) */
         .card {
             background: var(--branco);
             border-radius: 40px;
-            padding: 40px;
-            transition: transform 0.3s;
-            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            padding: 50px 40px;
+            transition: all 0.4s ease;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            border-bottom: 8px solid var(--ciano); /* Detalhe ciano embaixo */
+            position: relative;
         }
 
         .card:hover {
-            transform: translateY(-10px) scale(1.02);
+            transform: translateY(-15px);
+            box-shadow: 0 30px 50px rgba(64, 195, 214, 0.4); /* Glow ciano no hover */
+            border-bottom: 8px solid var(--pink);
         }
 
         .card .icone {
-            width: 70px;
-            height: 70px;
+            width: 80px;
+            height: 80px;
             background-color: var(--ciano);
             border-radius: 25px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 30px;
-            margin-bottom: 25px;
-            color: var(--branco);
+            font-size: 35px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 20px rgba(64, 195, 214, 0.4);
         }
 
         .card h3 {
-            font-size: 26px;
+            font-size: 28px;
             margin-bottom: 15px;
             color: var(--pink);
             font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -1px;
         }
 
         .card p {
-            color: var(--texto-escuro);
-            font-weight: 400;
+            color: #444;
+            font-weight: 600;
+            font-size: 16px;
         }
 
         /* SEÇÃO CONTATO (40% Ciano) */
         .contato {
             background-color: var(--ciano);
             color: var(--branco);
-            padding: 100px 5%;
+            padding: 120px 5%;
             text-align: center;
-            border-bottom-left-radius: 60px;
-            border-bottom-right-radius: 60px;
+            position: relative;
         }
 
         .contato h2 {
-            font-size: 48px;
+            font-size: clamp(40px, 6vw, 70px);
             font-weight: 900;
             margin-bottom: 20px;
             text-transform: uppercase;
+            letter-spacing: -2px;
+            text-shadow: 4px 4px 0px var(--pink);
         }
 
         .contato p {
-            margin-bottom: 40px;
-            font-size: 20px;
+            margin-bottom: 50px;
+            font-size: 22px;
             font-weight: 700;
+            background: rgba(0,0,0,0.1);
+            display: inline-block;
+            padding: 10px 30px;
+            border-radius: 50px;
         }
 
         /* RODAPÉ (20% Branco) */
@@ -227,23 +273,26 @@
             background-color: var(--branco);
             color: var(--ciano);
             text-align: center;
-            padding: 30px;
+            padding: 40px;
             font-size: 16px;
-            font-weight: 700;
+            font-weight: 900;
+            text-transform: uppercase;
+            border-top: 5px solid var(--pink);
         }
 
         /* Responsividade para Celulares */
         @media (max-width: 768px) {
-            .hero h1 { font-size: 45px; }
-            .hero, .projetos, .contato { padding: 80px 5%; }
-            header { flex-direction: column; gap: 15px; }
-            nav a { margin: 0 10px; }
+            header { flex-direction: column; gap: 20px; }
+            nav a { margin: 0 10px; font-size: 13px; }
+            .hero { padding: 100px 5% 80px 5%; }
+            .hero h1 { text-shadow: 3px 3px 0px var(--pink); }
+            .card { padding: 30px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Menu do Topo (Fundo Branco) -->
+    <!-- Menu do Topo -->
     <header>
         <div class="logo">Gabriel<span>.</span></div>
         <nav>
@@ -253,55 +302,60 @@
         </nav>
     </header>
 
-    <!-- Capa do Site (Fundo Ciano - 40%) -->
+    <!-- Capa do Site (Ciano) -->
     <section class="hero" id="inicio">
-        <h1>Olá, eu sou <br> <span class="destaque">Gabriel</span></h1>
-        <p>Criatividade, design e comunicação visual. Transformo ideias em experiências digitais marcantes.</p>
-        <div class="btn-group">
-            <!-- Botão Pink -->
-            <a href="#projetos" class="btn btn-pink">Start Project</a>
-            <!-- Botão Branco -->
-            <a href="#projetos" class="btn btn-branco">Portfólio</a>
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        
+        <div class="hero-content">
+            <h1>Ignite<br>Gabriel</h1>
+            <p>Design Criativo & Comunicação Visual. Transformo ideias em experiências vibrantes.</p>
+            <div class="btn-group">
+                <a href="#projetos" class="btn btn-pink">Start Project</a>
+                <a href="#projetos" class="btn btn-branco">Portfólio</a>
+            </div>
         </div>
     </section>
 
-    <!-- Seus Trabalhos (Fundo Pink - 40%) -->
+    <!-- Seus Trabalhos (Pink) -->
     <section class="projetos" id="projetos">
         <h2 class="titulo-secao">Meus Projetos</h2>
         <div class="grid-projetos">
             
-            <!-- Card 1 (Fundo Branco) -->
+            <!-- Card 1 -->
             <div class="card">
                 <div class="icone">🚀</div>
                 <h3>Projeto Alpha</h3>
-                <p>Design de interface moderna e interativa para uma startup de tecnologia focada em resultados.</p>
+                <p>Design de interface moderna e interativa para uma startup de tecnologia focada em alta performance.</p>
             </div>
 
-            <!-- Card 2 (Fundo Branco) -->
+            <!-- Card 2 -->
             <div class="card">
                 <div class="icone">💡</div>
-                <h3>Criatividade Buzz</h3>
+                <h3>Buzz Creative</h3>
                 <p>Desenvolvimento de identidade visual marcante e ousada focada no engajamento do público jovem.</p>
             </div>
 
-            <!-- Card 3 (Fundo Branco) -->
+            <!-- Card 3 -->
             <div class="card">
                 <div class="icone">🎨</div>
                 <h3>Web Design 3D</h3>
-                <p>Exploração de elementos tridimensionais, texturas e cores vibrantes para páginas web.</p>
+                <p>Exploração de elementos tridimensionais, texturas e cores vibrantes para páginas web de alto impacto.</p>
             </div>
 
         </div>
     </section>
 
-    <!-- Rodapé / Contato (Fundo Ciano - 40%) -->
+    <!-- Contato (Ciano) -->
     <section class="contato" id="contato">
-        <h2>Vamos trabalhar juntos?</h2>
-        <p>Entre em contato comigo pelas redes sociais ou e-mail.</p>
+        <h2>Vamos Trabalhar Juntos?</h2>
+        <br>
+        <p>Entre em contato para tirarmos sua ideia do papel.</p>
+        <br><br>
         <a href="mailto:seuemail@exemplo.com" class="btn btn-pink">Enviar E-mail</a>
     </section>
 
-    <!-- Rodapé Final (Fundo Branco) -->
+    <!-- Rodapé (Branco) -->
     <footer>
         <p>&copy; 2024 Gabriel. Todos os direitos reservados.</p>
     </footer>
