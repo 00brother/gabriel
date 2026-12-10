@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gabriel | Front-end & Web</title>
-    <!-- Fontes -->
+    <!-- Fonte Montserrat usada em todo o site -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
     
     <style>
         /* Cores do portfólio */
@@ -117,20 +117,24 @@
             right: 15%;
         }
 
-        /* Texto Abertura */
+        /* Texto Abertura com Montserrat 900 (Igual ao título principal) */
         .splash-text {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: clamp(100px, 22vw, 280px);
-            font-weight: 400;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(60px, 16vw, 180px); /* Tamanho ajustado para não estourar */
+            font-weight: 900; /* Peso máximo */
             color: var(--branco);
             text-transform: uppercase;
-            letter-spacing: 15px;
+            letter-spacing: -4px; /* Letras bem juntinhas estilo moderno */
             line-height: 1;
             text-align: center;
             position: relative;
             z-index: 3;
+            
             -webkit-text-stroke: 3px var(--escuro);
-            text-shadow: 8px 8px 0 var(--escuro), 0 0 20px rgba(255, 255, 255, 0.8);
+            text-shadow: 
+                8px 8px 0 var(--escuro),
+                0 0 20px rgba(255, 255, 255, 0.8);
+            
             opacity: 0;
             transform: translateX(-100vw);
             animation: correr 1.5s cubic-bezier(0.19, 1, 0.22, 1) forwards;
@@ -200,12 +204,11 @@
         }
 
         /* ---- BARRA DE SERVIÇO INFERIOR (MOBILE) ---- */
-        /* Escondida no desktop por padrão */
         .mobile-nav {
             display: none;
         }
 
-        /* ---- RESTO DO SITE (ANIMAÇÕES GERAIS) ---- */
+        /* ---- ANIMAÇÕES GERAIS DO SITE ---- */
         @keyframes flutuar {
             0% { transform: translateY(0px) rotate(0deg); }
             50% { transform: translateY(-25px) rotate(10deg); }
@@ -562,9 +565,8 @@
 
         /* ---- RESPONSIVIDADE (CELULAR) ---- */
         @media (max-width: 768px) {
-            /* Esconde o menu de cima no celular */
             header {
-                justify-content: center; /* Centraliza apenas o logo */
+                justify-content: center; 
                 padding: 15px 5%;
             }
             
@@ -572,14 +574,13 @@
                 display: none; 
             }
 
-            /* Ativa a Barra de Serviço Inferior */
             .mobile-nav {
                 display: flex;
                 position: fixed;
                 bottom: 0;
                 left: 0;
                 width: 100%;
-                background-color: var(--escuro); /* Fundo escuro estilo app */
+                background-color: var(--escuro);
                 padding: 10px 0;
                 z-index: 999;
                 border-top: 3px solid var(--ciano);
@@ -608,7 +609,6 @@
                 transform: translateY(-3px);
             }
 
-            /* Ajustes gerais do site no celular */
             .hero { padding: 100px 5% 80px 5%; }
             .hero h1 { font-size: 60px; }
             .card { padding: 30px; }
@@ -620,9 +620,8 @@
             .contact-info { padding: 20px; width: 90%; }
             .contact-info p { font-size: 14px; word-break: break-all; }
             
-            .splash-text { letter-spacing: 5px; }
+            .splash-text { letter-spacing: -2px; } /* Ajuste fino para celular */
             
-            /* Adiciona margem no rodapé para a barra não cobrir o texto */
             footer { padding-bottom: 90px; }
         }
     </style>
